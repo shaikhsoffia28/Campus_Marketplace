@@ -4,399 +4,1163 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Campus Marketplace</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#12365a;
+  --navy-dark:#0c2a47;
+  --teal:#08a7a7;
+  --teal-dark:#078f94;
+  --mint:#e9fbfb;
+  --text:#536b84;
+  --line:#dce8ef;
+  --soft:#f5fbfb;
 }
-
+html{scroll-behavior:smooth}
 body{
-background:#f5f7fa;
-color:#333;
+  font-family:'Poppins',sans-serif;
+  color:var(--navy);
+  background:#fff;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* =========================
+   HEADER
+========================= */
+.site-header{
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4%;
+  background:rgba(255,255,255,.98);
+  border-bottom:1px solid #edf2f5;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:var(--navy);
+  font-size:20px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.brand-icon{
+  width:43px;
+  height:43px;
+  border:2px solid var(--teal);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--teal);
+  font-size:22px;
+  background:#fff;
+}
+.main-nav{
+  display:flex;
+  gap:32px;
+  align-items:center;
+  margin-left:auto;
+  margin-right:40px;
+  height:100%;
+}
+.main-nav a{
+  font-size:13px;
+  color:#193858;
+  position:relative;
+  padding:31px 0 28px;
+  white-space:nowrap;
+}
+.main-nav a:hover,.main-nav a.active{color:var(--teal)}
+.main-nav a.active:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:17px;
+  height:2px;
+  background:var(--teal);
+  border-radius:4px;
+}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.search-btn{
+  border:0;
+  background:transparent;
+  color:var(--teal);
+  font-size:29px;
+  line-height:1;
+  cursor:pointer;
+  padding:2px 5px;
+}
+.signin-btn,.signup-btn{
+  height:43px;
+  padding:0 27px;
+  border-radius:24px;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.signin-btn{
+  background:#e9f9f9;
+  color:var(--teal);
+}
+.signup-btn{
+  background:var(--teal);
+  color:#fff;
+  box-shadow:0 7px 18px rgba(9,165,165,.18);
 }
 
-header{
-background:#5961cd;
-padding:15px 8%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-position:sticky;
-top:0;
-}
-
-.logo{
-font-size:28px;
-font-weight:bold;
-color:white;
-}
-
-nav a{
-text-decoration:none;
-color:white;
-margin:0 18px;
-font-weight:500;
-}
-
-nav a:hover{
-color:#ffd700;
-}
-
-.buttons a{
-text-decoration:none;
-padding:10px 20px;
-margin-left:10px;
-border-radius:30px;
-font-weight:600;
-}
-
-.login{
-background:white;
-color:#845bd0;
-}
-
-.signup{
-background:#ffd700;
-color:#000;
-}
-
+/* =========================
+   HERO
+========================= */
 .hero{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:70px 8%;
-background:linear-gradient(to right,#cd74e1,#864ea8);
-color:white;
+  min-height:650px;
+  padding:66px 5.5% 0;
+  display:grid;
+  grid-template-columns:44% 56%;
+  background:linear-gradient(120deg,#f9ffff 0%,#e9fbfb 54%,#d2f6f6 100%);
+  position:relative;
+  overflow:hidden;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  left:-100px;
+  top:30px;
+  background:#c9eff0;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  right:-115px;
+  bottom:-100px;
+  background:#c9eff0;
+}
+.hero-copy{
+  position:relative;
+  z-index:10;
+  padding-top:12px;
+}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:2.5px;
+  color:#079c9f;
+  font-weight:600;
+  margin-bottom:16px;
+}
+.hero h1{
+  font-size:58px;
+  line-height:1.08;
+  letter-spacing:-1.8px;
+  color:var(--navy);
+}
+.hero h1 span{color:var(--teal)}
+.hero-copy>p{
+  max-width:590px;
+  color:#526881;
+  font-size:16px;
+  line-height:1.75;
+  margin-top:20px;
+}
+.hero-actions{
+  display:flex;
+  gap:18px;
+  margin-top:29px;
+}
+.primary-btn,.secondary-btn{
+  height:53px;
+  padding:0 34px;
+  border-radius:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  font-size:14px;
+  font-weight:600;
+  transition:.2s ease;
+}
+.primary-btn{
+  background:var(--teal);
+  color:#fff;
+  box-shadow:0 10px 22px rgba(9,165,165,.20);
+}
+.primary-btn:hover{
+  background:var(--teal-dark);
+  transform:translateY(-2px);
+}
+.secondary-btn{
+  border:1.5px solid var(--teal);
+  color:var(--teal);
+  background:rgba(255,255,255,.65);
+}
+.secondary-btn:hover{
+  background:#fff;
+  transform:translateY(-2px);
+}
+.student-proof{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:38px;
+}
+.avatar-stack{
+  display:flex;
+  padding-left:2px;
+}
+.avatar-stack span{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#d9e8e9;
+  border:3px solid #fff;
+  margin-left:-8px;
+  font-size:11px;
+  font-weight:700;
+  color:#23435c;
+  box-shadow:0 2px 5px rgba(0,0,0,.06);
+}
+.avatar-stack span:first-child{margin-left:0;background:#d9c2b5}
+.avatar-stack span:nth-child(2){background:#eee0c8}
+.avatar-stack span:nth-child(3){background:#c7d6e5}
+.avatar-stack span:nth-child(4){background:#d6d0df}
+.student-proof strong,.student-proof small{display:block}
+.student-proof strong{font-size:13px}
+.student-proof small{font-size:12px;color:#64758a;margin-top:2px}
+
+/* =========================
+   LARGE HERO ILLUSTRATION
+========================= */
+.hero-art{
+  height:650px;
+  position:relative;
+  overflow:hidden;
+  margin-top:-18px;
+}
+.sun{
+  position:absolute;
+  width:500px;
+  height:500px;
+  left:5%;
+  top:15px;
+  border-radius:50%;
+  background:rgba(174,239,239,.42);
+}
+.cloud{
+  position:absolute;
+  width:92px;
+  height:24px;
+  background:#fff;
+  border-radius:30px;
+  opacity:.8;
+}
+.cloud:before,.cloud:after{
+  content:"";
+  position:absolute;
+  background:#fff;
+  border-radius:50%;
+}
+.cloud:before{width:38px;height:38px;left:14px;top:-15px}
+.cloud:after{width:44px;height:44px;right:11px;top:-21px}
+.cloud-one{left:31%;top:76px}
+.cloud-two{right:13%;top:115px;transform:scale(.8)}
+
+.campus-building{
+  position:absolute;
+  left:24%;
+  bottom:155px;
+  width:280px;
+  height:285px;
+  background:#f8eeee;
+  border-radius:7px;
+  box-shadow:0 14px 0 rgba(160,214,214,.35);
+}
+.roof{
+  position:absolute;
+  left:-28px;
+  top:-21px;
+  width:336px;
+  height:39px;
+  background:#f2d5d2;
+  border-radius:6px;
+}
+.building-window{
+  position:absolute;
+  width:43px;
+  height:55px;
+  background:#16a9ae;
+  border:8px solid #f8eeee;
+}
+.w1{left:36px;top:57px}
+.w2{left:118px;top:57px}
+.w3{left:200px;top:57px}
+.w4{left:36px;top:137px}
+.w5{left:118px;top:137px}
+.w6{left:200px;top:137px}
+.building-door{
+  position:absolute;
+  width:47px;
+  height:80px;
+  left:116px;
+  bottom:0;
+  background:#d7eceb;
+  border-radius:5px 5px 0 0;
+}
+.tree{
+  position:absolute;
+  width:130px;
+  height:205px;
+  bottom:68px;
+}
+.tree:before{
+  content:"";
+  position:absolute;
+  width:13px;
+  height:106px;
+  background:#38605c;
+  bottom:0;
+  left:58px;
+}
+.tree:after{
+  content:"";
+  position:absolute;
+  width:130px;
+  height:130px;
+  left:0;
+  top:0;
+  background:#17a5a4;
+  border-radius:50%;
+  box-shadow:32px 27px 0 -4px #0c9296,-31px 30px 0 -6px #0b999d;
+}
+.tree-one{left:2%;transform:scale(1)}
+.tree-two{right:2%;transform:scale(.9)}
+.lamp-post{
+  position:absolute;
+  left:18%;
+  bottom:65px;
+  width:9px;
+  height:225px;
+  background:#173f50;
+  border-radius:5px;
+}
+.lamp-post:before{
+  content:"";
+  position:absolute;
+  left:-12px;
+  top:-16px;
+  width:33px;
+  height:28px;
+  border-radius:50% 50% 25% 25%;
+  background:#193f50;
+}
+.lamp-post i{
+  position:absolute;
+  left:-3px;
+  top:-6px;
+  width:16px;
+  height:9px;
+  background:#f4df9c;
+  border-radius:50%;
+}
+.student{
+  position:absolute;
+  z-index:15;
+  left:42%;
+  bottom:4px;
+  width:320px;
+  height:390px;
+  transform:scale(1.12);
+  transform-origin:bottom left;
+}
+.head{
+  position:absolute;
+  left:120px;
+  top:53px;
+  width:86px;
+  height:93px;
+  border-radius:48% 48% 45% 45%;
+  background:#f0b38e;
+  z-index:3;
+}
+.hair{
+  position:absolute;
+  left:101px;
+  top:28px;
+  width:126px;
+  height:155px;
+  background:#1c2f3d;
+  border-radius:55% 55% 45% 52%;
+  z-index:4;
+}
+.hair:after{
+  content:"";
+  position:absolute;
+  width:60px;
+  height:124px;
+  right:-10px;
+  top:51px;
+  border-radius:50%;
+  background:#1c2f3d;
+}
+.body-shape{
+  position:absolute;
+  left:71px;
+  top:140px;
+  width:185px;
+  height:132px;
+  border-radius:65px 65px 25px 25px;
+  background:#12a7a7;
+  transform:rotate(8deg);
+}
+.arm{
+  position:absolute;
+  z-index:16;
+  left:145px;
+  top:171px;
+  width:133px;
+  height:27px;
+  border-radius:15px;
+  background:#f0b38e;
+  transform:rotate(19deg);
+}
+.laptop{
+  position:absolute;
+  z-index:17;
+  left:110px;
+  top:178px;
+  width:132px;
+  height:87px;
+  background:#dce7e8;
+  border-radius:8px 8px 4px 4px;
+  transform:rotate(8deg);
+  box-shadow:0 13px 0 -8px #86999c;
+}
+.leg{
+  position:absolute;
+  z-index:2;
+  background:#243648;
+  border-radius:25px;
+}
+.leg-one{
+  left:94px;
+  top:245px;
+  width:52px;
+  height:136px;
+  transform:rotate(27deg);
+}
+.leg-two{
+  left:154px;
+  top:242px;
+  width:56px;
+  height:138px;
+  transform:rotate(-23deg);
+}
+.shoe{
+  position:absolute;
+  z-index:18;
+  width:95px;
+  height:29px;
+  background:#fff;
+  border-radius:20px 14px 10px 10px;
+  box-shadow:0 2px 0 rgba(0,0,0,.08);
+  bottom:0;
+}
+.shoe-one{left:56px;transform:rotate(-7deg)}
+.shoe-two{left:150px;transform:rotate(5deg)}
+.backpack{
+  position:absolute;
+  z-index:12;
+  left:69%;
+  bottom:62px;
+  width:94px;
+  height:128px;
+  border-radius:28px 28px 20px 20px;
+  background:#163d54;
+  box-shadow:inset 10px 0 0 rgba(255,255,255,.08),0 10px 0 -2px #0f3448;
+}
+.art-sign{
+  position:absolute;
+  z-index:25;
+  background:#fff;
+  color:#193b54;
+  border-radius:11px;
+  box-shadow:0 10px 28px rgba(25,70,85,.14);
+  font-family:cursive;
+}
+.top-sign{
+  right:8%;
+  top:62px;
+  padding:15px 17px;
+  font-size:22px;
+  line-height:1.15;
+  transform:rotate(-7deg);
+}
+.top-sign:after{
+  content:"";
+  display:block;
+  width:52px;
+  height:3px;
+  background:var(--teal);
+  margin:10px auto 0;
+  transform:rotate(-4deg);
+}
+.student-sign{
+  right:0;
+  bottom:220px;
+  padding:16px 21px;
+  font-size:19px;
+  line-height:1.35;
+  transform:rotate(-7deg);
+}
+.student-sign span{
+  display:block;
+  color:#f48c93;
+  text-align:right;
+  font-size:26px;
+}
+.steps-art{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:115px;
+  background:linear-gradient(#e5f4f3,#d0eded);
+  border-radius:50% 50% 0 0;
+  opacity:.88;
+  z-index:8;
 }
 
-.hero-text{
-width:55%;
+/* =========================
+   CONTENT
+========================= */
+.content-section{
+  padding:48px 5% 20px;
+}
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+}
+.section-heading.single{justify-content:flex-start}
+.section-heading h2{
+  font-size:30px;
+  letter-spacing:-.7px;
+  color:var(--navy);
+}
+.section-heading a{
+  font-size:14px;
+  color:var(--teal);
+  font-weight:600;
+}
+.section-heading a span{
+  font-size:20px;
+  margin-left:6px;
+}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:16px;
+}
+.category-card{
+  height:154px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  transition:.2s;
+  box-shadow:0 6px 18px rgba(28,71,92,.035);
+}
+.category-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(28,71,92,.09);
+  border-color:#cde7e7;
+}
+.category-card strong{font-size:13px}
+.category-icon{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  font-weight:700;
+  color:#116176;
+}
+.category-icon.blue{background:#d8f5f5}
+.category-icon.pink{background:#ffe1e3}
+
+.why-section{padding-top:54px}
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin-top:18px;
+}
+.why-card{
+  text-align:center;
+  position:relative;
+  padding:0 35px;
+}
+.why-card:not(:last-child):after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:16px;
+  height:125px;
+  width:1px;
+  background:#e5eaee;
+}
+.why-icon{
+  margin:auto;
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#e0f7f7;
+  color:var(--teal);
+  font-size:31px;
+}
+.why-card h3{font-size:16px;margin-top:14px}
+.why-card p{
+  font-size:13px;
+  line-height:1.55;
+  color:#64758a;
+  margin-top:8px;
 }
 
-.hero-text h1{
-font-size:52px;
-margin-bottom:20px;
+.info-section{padding-top:58px}
+.section-subtitle{
+  text-align:center;
+  color:#6e7f92;
+  font-size:13px;
+  margin:-10px auto 28px;
+}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.feature-card{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:25px;
+  background:#fff;
+  min-height:145px;
+  transition:.2s ease;
+}
+.feature-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(28,71,92,.07);
+}
+.feature-card span{font-size:28px}
+.feature-card h3{
+  font-size:15px;
+  margin:10px 0 6px;
+}
+.feature-card p{
+  font-size:12px;
+  line-height:1.6;
+  color:#68798d;
 }
 
-.hero-text p{
-font-size:18px;
-line-height:1.8;
-margin-bottom:30px;
+.how-section{padding-top:58px}
+.how-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.how-card{
+  text-align:center;
+  padding:20px 25px;
+  position:relative;
+}
+.how-card:not(:last-child):after{
+  content:"→";
+  position:absolute;
+  right:-10px;
+  top:27px;
+  color:var(--teal);
+  font-size:28px;
+}
+.how-card>div{
+  width:50px;
+  height:50px;
+  margin:auto;
+  border-radius:50%;
+  background:#dff7f7;
+  color:var(--teal);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  font-size:17px;
+}
+.how-card h3{font-size:15px;margin:12px 0 6px}
+.how-card p{
+  font-size:12px;
+  color:#68798d;
+  line-height:1.55;
 }
 
-.hero-text button{
-padding:15px 35px;
-border:none;
-background:#ffd700;
-border-radius:30px;
-font-size:18px;
-cursor:pointer;
-font-weight:bold;
+/* =========================
+   CTA
+========================= */
+.cta-section{
+  margin:48px 3.3% 45px;
+  min-height:275px;
+  border-radius:21px;
+  background:linear-gradient(105deg,#e6fafa,#d9f5f5);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:0 50px;
+}
+.cta-copy{
+  position:relative;
+  z-index:10;
+}
+.cta-copy h2{
+  font-size:31px;
+  line-height:1.3;
+}
+.cta-copy p{
+  font-size:14px;
+  color:#60738b;
+  margin:11px 0 20px;
+}
+.cta-copy .primary-btn{height:53px}
+.cta-art{
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:60%;
+  height:100%;
+  overflow:hidden;
+}
+.cta-sun{
+  position:absolute;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#ffc8cd;
+  right:34%;
+  top:27px;
+}
+.cta-cloud{
+  position:absolute;
+  width:70px;
+  height:20px;
+  border-radius:30px;
+  background:#fff;
+  right:49%;
+  top:68px;
+}
+.cta-building{
+  position:absolute;
+  bottom:0;
+  background:#e9eeee;
+  border-radius:5px 5px 0 0;
+}
+.cta-building.one{left:27%;width:125px;height:150px}
+.cta-building.two{left:48%;width:160px;height:108px}
+.cta-tree{
+  position:absolute;
+  bottom:-8px;
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:#10a8a5;
+}
+.t1{left:15%}
+.t2{left:38%;transform:scale(.78)}
+.t3{right:9%;transform:scale(.68)}
+.cta-note{
+  position:absolute;
+  right:5%;
+  top:45px;
+  color:#078d91;
+  font-family:cursive;
+  font-size:23px;
+  line-height:1.35;
+  transform:rotate(-4deg);
+}
+.cta-note span{
+  display:block;
+  width:55px;
+  height:3px;
+  background:#078d91;
+  margin-top:8px;
 }
 
-.hero img{
-width:450px;
+/* =========================
+   FOOTER
+========================= */
+.site-footer{padding:0 5%;background:#fff}
+.footer-top{
+  border-top:1px solid #edf1f3;
+  padding:38px 0 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.footer-brand p{
+  font-size:12px;
+  color:#64758a;
+  margin-left:54px;
+  margin-top:3px;
+}
+.footer-links{
+  display:flex;
+  gap:30px;
+  font-size:12px;
+}
+.footer-links a:hover{color:var(--teal)}
+.socials{
+  display:flex;
+  gap:16px;
+  font-size:14px;
+}
+.footer-bottom{
+  border-top:1px solid #e7ecef;
+  padding:16px 0 30px;
+  display:flex;
+  justify-content:space-between;
+  color:#708095;
+  font-size:11px;
 }
 
-section{
-padding:70px 10%;
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:1250px){
+  .main-nav{gap:22px;margin-right:22px}
+  .hero{grid-template-columns:45% 55%;padding-left:5%;padding-right:3%}
+  .hero h1{font-size:50px}
+  .hero-art{transform:scale(.94);transform-origin:right bottom}
+  .category-grid{grid-template-columns:repeat(4,1fr)}
+  .category-card{height:145px}
 }
-
-.section-title{
-text-align:center;
-font-size:36px;
-color:#7a54c1;
-margin-bottom:50px;
+@media(max-width:950px){
+  .site-header{padding:0 3%}
+  .brand{font-size:18px}
+  .main-nav{gap:14px;margin-right:12px}
+  .main-nav a{font-size:11px}
+  .signin-btn,.signup-btn{padding:0 18px}
+  .hero{
+    grid-template-columns:1fr;
+    padding:55px 7% 0;
+    min-height:auto;
+  }
+  .hero-copy{padding-top:0}
+  .hero h1{font-size:52px}
+  .hero-art{
+    height:560px;
+    margin-top:15px;
+    transform:none;
+  }
+  .student{
+    left:43%;
+    transform:scale(1);
+  }
+  .campus-building{left:25%}
+  .backpack{left:70%}
+  .top-sign{right:8%}
+  .student-sign{right:1%}
+  .category-grid{grid-template-columns:repeat(4,1fr)}
 }
-
-.about p{
-font-size:18px;
-text-align:center;
-line-height:1.8;
-max-width:900px;
-margin:auto;
+@media(max-width:760px){
+  .site-header{
+    height:auto;
+    min-height:70px;
+    flex-wrap:wrap;
+    padding:13px 5%;
+    gap:10px;
+  }
+  .brand{font-size:17px}
+  .main-nav{
+    order:3;
+    width:100%;
+    justify-content:center;
+    margin:0;
+    gap:17px;
+    overflow:auto;
+  }
+  .main-nav a{padding:4px 0 9px}
+  .main-nav a.active:after{bottom:2px}
+  .header-actions{margin-left:auto}
+  .search-btn{display:none}
+  .signin-btn,.signup-btn{
+    height:38px;
+    padding:0 15px;
+    font-size:11px;
+  }
+  .hero{padding:45px 7% 0}
+  .hero h1{font-size:43px}
+  .hero-copy>p{font-size:14px}
+  .hero-art{
+    height:470px;
+    margin-top:10px;
+  }
+  .sun{width:390px;height:390px;left:5%}
+  .campus-building{
+    transform:scale(.83);
+    transform-origin:bottom left;
+    left:14%;
+  }
+  .student{
+    transform:scale(.78);
+    transform-origin:bottom left;
+    left:37%;
+  }
+  .tree-one{left:-5%}
+  .tree-two{right:-8%}
+  .lamp-post{left:10%;transform:scale(.82);transform-origin:bottom}
+  .top-sign{font-size:16px;right:4%;top:42px}
+  .student-sign{font-size:14px;right:-2%;bottom:170px}
+  .backpack{transform:scale(.78);transform-origin:bottom right;right:4%;left:auto}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr);gap:30px}
+  .why-card{padding:0 16px}
+  .why-card:nth-child(2):after{display:none}
+  .feature-grid,.how-grid{grid-template-columns:1fr 1fr}
+  .how-card:not(:last-child):after{display:none}
+  .cta-section{
+    padding:32px;
+    min-height:370px;
+  }
+  .cta-art{width:100%;opacity:.6}
+  .cta-copy{max-width:90%}
+  .footer-top{flex-wrap:wrap;gap:24px}
+  .footer-bottom{gap:15px;flex-direction:column}
 }
-
-.features{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:30px;
-margin-top:40px;
+@media(max-width:480px){
+  .brand{font-size:15px}
+  .brand-icon{width:37px;height:37px;font-size:18px}
+  .main-nav{gap:10px}
+  .main-nav a{font-size:9px}
+  .signin-btn,.signup-btn{height:35px;padding:0 11px;font-size:9px}
+  .hero{padding-top:35px}
+  .eyebrow{font-size:9px;letter-spacing:1.7px}
+  .hero h1{font-size:35px}
+  .hero-copy>p{font-size:12px;line-height:1.65}
+  .hero-actions{gap:8px;flex-wrap:wrap}
+  .primary-btn,.secondary-btn{
+    height:46px;
+    padding:0 17px;
+    font-size:11px;
+  }
+  .student-proof{margin-top:27px}
+  .student-proof strong{font-size:11px}
+  .student-proof small{font-size:10px}
+  .hero-art{height:360px}
+  .campus-building{
+    transform:scale(.65);
+    left:5%;
+  }
+  .student{
+    transform:scale(.60);
+    left:31%;
+  }
+  .top-sign{font-size:11px;right:0;top:30px;padding:9px 11px}
+  .student-sign{font-size:10px;bottom:125px;padding:10px 13px}
+  .student-sign span{font-size:17px}
+  .backpack{transform:scale(.6);right:-2%;bottom:40px}
+  .section-heading h2{font-size:23px}
+  .section-heading a{font-size:11px}
+  .category-card{height:130px}
+  .category-icon{width:57px;height:57px;font-size:22px}
+  .category-card strong{font-size:11px}
+  .why-grid{grid-template-columns:1fr}
+  .why-card:not(:last-child):after{display:none}
+  .feature-grid,.how-grid{grid-template-columns:1fr}
+  .cta-copy h2{font-size:23px}
+  .cta-section{margin-left:3%;margin-right:3%}
+  .footer-links{gap:14px;flex-wrap:wrap}
+  .footer-bottom{font-size:9px}
 }
-
-.card{
-background:white;
-padding:30px;
-border-radius:15px;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
-text-align:center;
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-8px);
-}
-
-.card h3{
-margin:20px 0;
-color:#8158ba;
-}
-
-.card p{
-font-size:15px;
-line-height:1.6;
-}
-
-.steps{
-display:flex;
-justify-content:space-around;
-flex-wrap:wrap;
-margin-top:40px;
-}
-
-.step{
-width:250px;
-text-align:center;
-margin:20px;
-}
-
-.circle{
-width:80px;
-height:80px;
-background:#9a5dc8;
-color:white;
-font-size:30px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-margin:auto;
-margin-bottom:20px;
-}
-
-.benefits ul{
-max-width:700px;
-margin:auto;
-font-size:18px;
-line-height:2;
-}
-
-footer{
-background:#0066cc;
-color:white;
-text-align:center;
-padding:20px;
-margin-top:50px;
-}
-
-@media(max-width:900px){
-
-.hero{
-flex-direction:column;
-text-align:center;
-}
-
-.hero-text{
-width:100%;
-}
-
-.hero img{
-width:300px;
-margin-top:40px;
-}
-
-nav{
-display:none;
-}
-
-}
-
 </style>
 
 </head>
+
 <body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Campus Marketplace home">
+    <span class="brand-icon">⌂</span>
+    <span>Campus Marketplace</span>
+  </a>
 
-<header>
+  <nav class="main-nav">
+    <a class="active" href="index.html">Home</a>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#benefits">Benefits</a>
+  </nav>
 
-<div class="logo">
-Campus Marketplace
-</div>
-
-<nav>
-
-<a href="#">Home</a>
-<a href="#about">About</a>
-<a href="#features">Features</a>
-<a href="#how">How It Works</a>
-<a href="#benefits">Benefits</a>
-
-</nav>
-
-<div class="buttons">
-
-<a href="login.html" class="login">Sign In</a>
-
-<a href="signup.html" class="signup">Sign Up</a>
-
-</div>
-
+  <div class="header-actions">
+    <button class="search-btn" type="button" aria-label="Search" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">⌕</button>
+    <a href="login.html" class="signin-btn">Sign In</a>
+    <a href="signup.html" class="signup-btn">Sign Up</a>
+  </div>
 </header>
 
+<main>
 <section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">STUDENTS • BUY • SELL • EXCHANGE</div>
+    <h1>Same Campus<br><span>More Possibilities</span></h1>
+    <p>Buy, sell and exchange books, electronics, furniture, hostel essentials and more — within your campus community.</p>
 
-<div class="hero-text">
+    <div class="hero-actions">
+      <a href="signup.html" class="primary-btn">Get Started <span>→</span></a>
+      <a href="products.html" class="secondary-btn">Browse Products</a>
+    </div>
 
-<h1>Buy • Sell • Exchange Within Your Campus</h1>
+    <div class="student-proof">
+      <div class="avatar-stack">
+        <span>H</span><span>A</span><span>R</span><span>S</span>
+      </div>
+      <div>
+        <strong>Join thousands of students</strong>
+        <small>already using Campus Marketplace</small>
+      </div>
+    </div>
+  </div>
 
-<p>
-
-Campus Marketplace is a secure platform where students can buy, sell, and exchange books, electronics, furniture, lab equipment, hostel essentials, and much more. Save money while giving unused items a new home.
-
-</p>
-
-<button onclick="location.href='signup.html'">
-Get Started
-</button>
-
-</div>
-
-<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
-
+  <div class="hero-art" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="art-sign top-sign">Buy<br>Sell<br>Exchange<br>Belong</div>
+    <div class="campus-building">
+      <div class="roof"></div>
+      <div class="building-window w1"></div><div class="building-window w2"></div>
+      <div class="building-window w3"></div><div class="building-window w4"></div>
+      <div class="building-door"></div>
+    </div>
+    <div class="tree tree-one"></div>
+    <div class="tree tree-two"></div>
+    <div class="lamp-post"><i></i></div>
+    <div class="student">
+      <div class="hair"></div>
+      <div class="head"></div>
+      <div class="body-shape"></div>
+      <div class="arm"></div>
+      <div class="laptop"></div>
+      <div class="leg leg-one"></div>
+      <div class="leg leg-two"></div>
+      <div class="shoe shoe-one"></div>
+      <div class="shoe shoe-two"></div>
+    </div>
+    <div class="backpack"></div>
+    <div class="art-sign student-sign">For students<br><b>By students</b><span>♥</span></div>
+    <div class="steps-art"></div>
+  </div>
 </section>
 
-<section id="about" class="about">
+<section class="content-section categories-section">
+  <div class="section-heading">
+    <h2>Popular Categories</h2>
+    <a href="products.html">View All <span>→</span></a>
+  </div>
 
-<h2 class="section-title">About Us</h2>
-
-<p>
-
-Campus Marketplace is a student-exclusive marketplace designed to make buying and selling simple, secure, and affordable. Students often have items they no longer use—such as textbooks, calculators, bicycles, electronics, or hostel essentials—while others need these items at reasonable prices.
-
-Our platform connects buyers and sellers within the campus community, creating a trusted environment where students can communicate directly and complete transactions conveniently.
-
-We believe in sustainability, affordability, and helping students make the most of their resources.
-
-</p>
-
+  <div class="category-grid">
+    <a href="products.html" class="category-card"><div class="category-icon blue">▣</div><strong>Books</strong></a>
+    <a href="products.html" class="category-card"><div class="category-icon pink">▭</div><strong>Electronics</strong></a>
+    <a href="products.html" class="category-card"><div class="category-icon blue">▰</div><strong>Furniture</strong></a>
+    <a href="products.html" class="category-card"><div class="category-icon pink">▱</div><strong>Hostel Essentials</strong></a>
+    <a href="products.html" class="category-card"><div class="category-icon blue">⚗</div><strong>Lab Equipment</strong></a>
+    <a href="products.html" class="category-card"><div class="category-icon pink">◉</div><strong>Sports</strong></a>
+    <a href="products.html" class="category-card"><div class="category-icon blue">•••</div><strong>Others</strong></a>
+  </div>
 </section>
 
-<section id="features">
-
-<h2 class="section-title">Features</h2>
-
-<div class="features">
-
-<div class="card">
-<h3>Student Verification</h3>
-<p>Only registered students can access the marketplace.</p>
-</div>
-
-<div class="card">
-<h3>Sell Products</h3>
-<p>Upload product images, descriptions, and prices easily.</p>
-</div>
-
-<div class="card">
-<h3>Search Products</h3>
-<p>Browse products by category, keyword, or price.</p>
-</div>
-
-<div class="card">
-<h3>Direct Contact</h3>
-<p>Communicate directly with sellers without intermediaries.</p>
-</div>
-
-<div class="card">
-<h3>Wishlist</h3>
-<p>Save products for future purchase.</p>
-</div>
-
-<div class="card">
-<h3>Easy Management</h3>
-<p>Edit, update, or remove your listings anytime.</p>
-</div>
-
-</div>
-
+<section id="about" class="content-section why-section">
+  <div class="section-heading single"><h2>Why Choose Campus Marketplace?</h2></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">◇</div><h3>Student Only</h3><p>A safe and verified<br>student community.</p></div>
+    <div class="why-card"><div class="why-icon">₹</div><h3>Affordable</h3><p>Get great deals<br>and save money.</p></div>
+    <div class="why-card"><div class="why-icon">⌁</div><h3>Sustainable</h3><p>Give unused items<br>a new home.</p></div>
+    <div class="why-card"><div class="why-icon">♧</div><h3>Easy & Direct</h3><p>Connect and chat<br>directly with students.</p></div>
+  </div>
 </section>
 
-<section id="how">
-
-<h2 class="section-title">How It Works</h2>
-
-<div class="steps">
-
-<div class="step">
-
-<div class="circle">1</div>
-
-<h3>Create Account</h3>
-
-<p>Register using your student details.</p>
-
-</div>
-
-<div class="step">
-
-<div class="circle">2</div>
-
-<h3>Upload Product</h3>
-
-<p>Add product details, images, and price.</p>
-
-</div>
-
-<div class="step">
-
-<div class="circle">3</div>
-
-<h3>Connect</h3>
-
-<p>Buyers contact sellers directly.</p>
-
-</div>
-
-<div class="step">
-
-<div class="circle">4</div>
-
-<h3>Complete Deal</h3>
-
-<p>Meet on campus and exchange safely.</p>
-
-</div>
-
-</div>
-
+<section id="features" class="content-section info-section">
+  <div class="section-heading single"><h2>Everything You Need on Campus</h2></div>
+  <p class="section-subtitle">Simple tools for buying, selling and connecting with students.</p>
+  <div class="feature-grid">
+    <div class="feature-card"><span>🎓</span><h3>Student Verification</h3><p>Only registered students can participate in the marketplace.</p></div>
+    <div class="feature-card"><span>📦</span><h3>Sell Products</h3><p>List products with images, descriptions, prices and pickup details.</p></div>
+    <div class="feature-card"><span>🔎</span><h3>Search Products</h3><p>Find useful products from other students on campus.</p></div>
+    <div class="feature-card"><span>💬</span><h3>Direct Contact</h3><p>Chat directly with sellers before making a decision.</p></div>
+    <div class="feature-card"><span>❤️</span><h3>Wishlist</h3><p>Save products you want to check again later.</p></div>
+    <div class="feature-card"><span>🛡️</span><h3>Trusted Community</h3><p>A student-focused environment for convenient exchanges.</p></div>
+  </div>
 </section>
 
-<section id="benefits" class="benefits">
-
-<h2 class="section-title">Why Choose Campus Marketplace?</h2>
-
-<ul>
-
-<li>✔ Secure student-only platform</li>
-
-<li>✔ Affordable second-hand products</li>
-<li>✔ Easy buying and selling</li>
-<li>✔ No commission charges</li>
-<li>✔ Eco-friendly and promotes recycling</li>
-<li>✔ Mobile-friendly interface</li>
-<li>✔ Fast product search</li>
-<li>✔ Trusted campus community</li>
-</ul>
+<section id="how" class="content-section how-section">
+  <div class="section-heading single"><h2>How It Works</h2></div>
+  <p class="section-subtitle">A simple flow for both buyers and sellers.</p>
+  <div class="how-grid">
+    <div class="how-card"><div>1</div><h3>Create Account</h3><p>Register using your student details.</p></div>
+    <div class="how-card"><div>2</div><h3>Upload Product</h3><p>Add product details, images and price.</p></div>
+    <div class="how-card"><div>3</div><h3>Browse & Connect</h3><p>Explore products and connect with sellers.</p></div>
+    <div class="how-card"><div>4</div><h3>Complete Deal</h3><p>Meet at an agreed campus location.</p></div>
+  </div>
 </section>
-<footer>
-<p>
-© 2026 Campus Marketplace | Buy • Sell • Exchange | Made for Students ❤️
-</p>
+
+<section id="benefits" class="cta-section">
+  <div class="cta-copy">
+    <h2>Ready to be a part of<br>a smarter campus?</h2>
+    <p>Create your account today and start exploring.</p>
+    <a href="signup.html" class="primary-btn">Create Account <span>→</span></a>
+  </div>
+  <div class="cta-art" aria-hidden="true">
+    <div class="cta-sun"></div><div class="cta-cloud"></div>
+    <div class="cta-building one"></div><div class="cta-building two"></div>
+    <div class="cta-tree t1"></div><div class="cta-tree t2"></div><div class="cta-tree t3"></div>
+    <div class="cta-note">Better<br>Students<br>Brighter<br>Tomorrows<span></span></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-icon">⌂</span><span>Campus Marketplace</span></a>
+      <p>Buy · Sell · Exchange · Belong</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#how">Contact</a>
+    </div>
+    <div class="socials"><span>◎</span><span>●</span><span>♥</span><span>in</span></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Campus Marketplace. All rights reserved.</span><span>Built for students, by students.</span></div>
 </footer>
 </body>
+
 </html>
