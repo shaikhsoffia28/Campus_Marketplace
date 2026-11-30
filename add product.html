@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sell Product | Campus Marketplace</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Existing CSS -->
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- ================= SUCCESS CARD STYLE ================= -->
+
+    <style>
+
+/* ==============================
+   CAMPUS MARKETPLACE THEME
+   Shared visual system
+============================== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#12365a;
+  --navy-dark:#0c2a47;
+  --teal:#08a7a7;
+  --teal-dark:#078f94;
+  --mint:#e9fbfb;
+  --text:#536b84;
+  --line:#dce8ef;
+  --soft:#f5fbfb;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--navy);
+  background:#fff;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+header,.site-header{
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4%;
+  background:rgba(255,255,255,.98);
+  border-bottom:1px solid #edf2f5;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.logo,.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:var(--navy);
+  font-size:20px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.logo:before,.brand-icon{
+  width:43px;
+  height:43px;
+  border:2px solid var(--teal);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--teal);
+  font-size:22px;
+  background:#fff;
+}
+.logo:before{content:"⌂"}
+nav,.main-nav{
+  display:flex;
+  gap:30px;
+  align-items:center;
+  margin-left:auto;
+  margin-right:40px;
+  height:100%;
+}
+nav a,.main-nav a{
+  font-size:13px;
+  color:#193858;
+  position:relative;
+  padding:31px 0 28px;
+  white-space:nowrap;
+}
+nav a:hover,nav a.active,
+.main-nav a:hover,.main-nav a.active{color:var(--teal)}
+nav a.active:after,.main-nav a.active:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:17px;
+  height:2px;
+  background:var(--teal);
+  border-radius:4px;
+}
+.buttons,.header-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.login,.signin-btn,.signup,.signup-btn{
+  height:43px;
+  padding:0 27px;
+  border-radius:24px;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.login,.signin-btn{
+  background:#e9f9f9;
+  color:var(--teal);
+}
+.signup,.signup-btn{
+  background:var(--teal);
+  color:#fff;
+  box-shadow:0 7px 18px rgba(9,165,165,.18);
+}
+
+/* PAGE */
+.page{
+  width:90%;
+  max-width:1050px;
+  margin:0 auto;
+  padding:55px 0 70px;
+}
+.page-title{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:27px;
+}
+.page-title .muted:first-child{
+  color:var(--teal);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+}
+.page-title h1{
+  margin-top:8px;
+  color:var(--navy);
+  font-size:38px;
+  line-height:1.2;
+  letter-spacing:-.8px;
+}
+.page-title .muted:last-child{
+  margin-top:8px;
+  color:#687b90;
+  font-size:13px;
+}
+
+/* FORM */
+.form-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:34px;
+  box-shadow:0 12px 35px rgba(28,71,92,.07);
+}
+.form-card label{
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.form-card input,
+.form-card select,
+.form-card textarea{
+  width:100%;
+  border:1px solid #d7e2e9;
+  border-radius:11px;
+  padding:13px 14px;
+  background:#fff;
+  color:#304a64;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+  margin-bottom:21px;
+}
+.form-card textarea{
+  min-height:125px;
+  resize:vertical;
+  line-height:1.6;
+}
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(8,167,167,.10);
+}
+.form-card input::placeholder,
+.form-card textarea::placeholder{color:#9aa9b7}
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.upload{
+  position:relative;
+  min-height:145px;
+  margin-bottom:22px;
+  padding:25px;
+  border:1.5px dashed #a9dada;
+  border-radius:14px;
+  background:linear-gradient(180deg,#f9ffff,#f2fbfb);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:7px;
+  color:var(--teal);
+  overflow:hidden;
+}
+.upload strong{
+  color:var(--navy);
+  font-size:14px;
+}
+.upload small{
+  color:#708296;
+  font-size:11px;
+}
+.upload input{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+  margin:0;
+}
+.form-card>.muted{
+  color:#708296!important;
+  font-size:12px;
+  line-height:1.6;
+}
+.primary-btn{
+  height:51px;
+  padding:0 28px;
+  border:0;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:var(--teal);
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s ease;
+  box-shadow:0 9px 20px rgba(9,165,165,.18);
+}
+.primary-btn:hover{
+  background:var(--teal-dark);
+  transform:translateY(-2px);
+}
+.primary-btn.full{width:100%;margin-top:6px}
+.primary-btn:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* MESSAGES */
+#formMessage{
+  border:1px solid transparent;
+  line-height:1.5;
+}
+
+/* SUCCESS MODAL */
+.success-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(12,42,71,.42);
+  backdrop-filter:blur(5px);
+}
+.success-modal.show{
+  display:flex;
+  animation:fadeIn .25s ease;
+}
+.success-card{
+  width:min(440px,100%);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:38px 32px 32px;
+  text-align:center;
+  box-shadow:0 24px 70px rgba(12,42,71,.20);
+  animation:successPop .35s ease;
+}
+.success-icon{
+  width:72px;
+  height:72px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#e0f7f7;
+  color:var(--teal);
+  font-size:37px;
+  font-weight:700;
+}
+.success-card h2{
+  margin:0 0 10px;
+  font-size:25px;
+  font-weight:700;
+  color:var(--navy);
+}
+.success-card p{
+  margin:0 auto 13px;
+  max-width:350px;
+  line-height:1.6;
+  color:#66798e;
+  font-size:13px;
+}
+.success-card strong{
+  display:block;
+  margin-bottom:20px;
+  color:var(--navy);
+  font-size:13px;
+}
+.success-card small{
+  color:#8998a7;
+  font-size:11px;
+}
+@keyframes successPop{
+  from{opacity:0;transform:scale(.88) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* CHAT */
+.chat-page{max-width:1150px}
+.chat-container{
+  display:grid;
+  grid-template-columns:330px 1fr;
+  height:650px;
+  margin-top:25px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 12px 35px rgba(28,71,92,.07);
+}
+.conversation-sidebar{
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  background:#f8fcfc;
+}
+.sidebar-title{
+  padding:21px;
+  border-bottom:1px solid var(--line);
+  background:#fff;
+}
+.sidebar-title h3{
+  color:var(--navy);
+  font-size:16px;
+  font-weight:600;
+}
+.conversation-list{
+  overflow-y:auto;
+  flex:1;
+}
+.conversation-item{
+  padding:16px 18px;
+  cursor:pointer;
+  border-bottom:1px solid #e8eff3;
+  transition:.2s ease;
+}
+.conversation-item:hover{background:#edfafa}
+.conversation-item.active{
+  background:#dff7f7;
+  border-left:3px solid var(--teal);
+  padding-left:15px;
+}
+.conversation-item strong{
+  display:block;
+  margin-bottom:4px;
+  color:var(--navy);
+  font-size:13px;
+}
+.conversation-item small{
+  color:#75879a;
+  display:block;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:11px;
+}
+.chat-area{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  background:#fff;
+}
+.chat-header{
+  padding:19px 22px;
+  border-bottom:1px solid var(--line);
+  background:#fff;
+}
+.chat-header strong{
+  display:block;
+  font-size:16px;
+  color:var(--navy);
+}
+.chat-header small{
+  color:#788a9d;
+  font-size:11px;
+}
+.messages{
+  flex:1;
+  overflow-y:auto;
+  padding:27px;
+  background:#f8fcfc;
+}
+.message-row{
+  display:flex;
+  margin-bottom:13px;
+}
+.message-row.mine{justify-content:flex-end}
+.message-bubble{
+  max-width:70%;
+  padding:11px 15px;
+  border-radius:15px;
+  font-size:13px;
+  line-height:1.55;
+  word-break:break-word;
+}
+.message-row.mine .message-bubble{
+  background:var(--teal);
+  color:#fff;
+  border-bottom-right-radius:4px;
+  box-shadow:0 4px 12px rgba(8,167,167,.13);
+}
+.message-row.theirs .message-bubble{
+  background:#fff;
+  color:#30465d;
+  border:1px solid var(--line);
+  border-bottom-left-radius:4px;
+  box-shadow:0 3px 9px rgba(28,71,92,.035);
+}
+.message-time{
+  display:block;
+  font-size:9px;
+  margin-top:5px;
+  opacity:.65;
+}
+.message-form{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  border-top:1px solid var(--line);
+  background:#fff;
+}
+.message-form input{
+  flex:1;
+  min-width:0;
+  border:1px solid #d7e2e9;
+  border-radius:11px;
+  padding:12px 14px;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  color:#304a64;
+  outline:none;
+}
+.message-form input:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(8,167,167,.10);
+}
+.send-button{
+  min-width:82px;
+  border:none;
+  border-radius:11px;
+  padding:0 20px;
+  background:var(--teal);
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.send-button:hover{background:var(--teal-dark)}
+.send-button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+.chat-empty{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+  color:#7b8c9d;
+}
+.chat-empty h3{
+  color:var(--navy);
+  margin-bottom:8px;
+  font-size:16px;
+}
+.chat-empty p{
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+.chat-status{
+  padding:9px 20px;
+  font-size:11px;
+  display:none;
+}
+.chat-status.show{display:block}
+.chat-status.error{
+  color:#b4232b;
+  background:#fff0f1;
+}
+.chat-status.success{
+  color:#287c54;
+  background:#edf9f2;
+}
+
+/* FOOTER */
+footer,.site-footer{
+  padding:0 5%;
+  background:#fff;
+  color:#708095;
+  font-size:11px;
+}
+body>footer{
+  border-top:1px solid #edf1f3;
+  padding-top:25px;
+  padding-bottom:30px;
+  text-align:center;
+}
+.footer-top{
+  border-top:1px solid #edf1f3;
+  padding:38px 0 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.footer-brand p{
+  font-size:12px;
+  color:#64758a;
+  margin-left:54px;
+  margin-top:3px;
+}
+.footer-links{display:flex;gap:30px;font-size:12px}
+.footer-links a:hover{color:var(--teal)}
+.socials{display:flex;gap:16px;font-size:14px}
+.footer-bottom{
+  border-top:1px solid #e7ecef;
+  padding:16px 0 30px;
+  display:flex;
+  justify-content:space-between;
+  color:#708095;
+  font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  nav,.main-nav{gap:18px;margin-right:18px}
+  nav a,.main-nav a{font-size:11px}
+  .login,.signin-btn,.signup,.signup-btn{padding:0 18px}
+}
+@media(max-width:760px){
+  header,.site-header{
+    height:auto;
+    min-height:70px;
+    flex-wrap:wrap;
+    padding:13px 5%;
+    gap:10px;
+  }
+  .logo,.brand{font-size:17px}
+  .logo:before,.brand-icon{width:38px;height:38px;font-size:19px}
+  nav,.main-nav{
+    order:3;
+    width:100%;
+    justify-content:center;
+    margin:0;
+    gap:15px;
+    overflow:auto;
+  }
+  nav a,.main-nav a{padding:4px 0 9px;font-size:10px}
+  nav a.active:after,.main-nav a.active:after{bottom:2px}
+  .buttons{margin-left:auto}
+  .login,.signin-btn,.signup,.signup-btn{
+    height:37px;
+    padding:0 14px;
+    font-size:10px;
+  }
+  .page{
+    width:92%;
+    padding:38px 0 55px;
+  }
+  .page-title{margin-bottom:20px}
+  .page-title h1{font-size:31px}
+  .page-title .muted:last-child{font-size:11px}
+  .form-card{padding:23px}
+  .two-col{grid-template-columns:1fr;gap:0}
+  .chat-container{
+    grid-template-columns:1fr;
+    height:700px;
+  }
+  .conversation-sidebar{display:none}
+  .message-bubble{max-width:85%}
+  .messages{padding:20px}
+  .chat-header{padding:16px}
+  .message-form{padding:12px}
+  .send-button{min-width:70px;padding:0 14px}
+}
+@media(max-width:480px){
+  .logo{font-size:15px}
+  nav,.main-nav{gap:10px}
+  nav a,.main-nav a{font-size:9px}
+  .login,.signin-btn,.signup,.signup-btn{height:35px;padding:0 10px;font-size:9px}
+  .page-title h1{font-size:27px}
+  .form-card{padding:18px;border-radius:16px}
+  .form-card input,.form-card select,.form-card textarea{font-size:12px}
+  .upload{padding:20px;min-height:130px}
+  .primary-btn{height:48px}
+  .chat-container{height:650px;border-radius:15px}
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            Campus Marketplace
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Browse
+            </a>
+
+            <a href="add product.html">
+                Sell
+            </a>
+
+            <a href="chat.html">
+                Chat
+            </a>
+            <a href="wishlist.html">♡ Wishlist</a>
+
+        </nav>
+
+
+        <div class="buttons">
+
+            <a href="login.html" class="login">
+                Sign In
+            </a>
+
+            <a href="signup.html" class="signup">
+                Sign Up
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main
+        class="page"
+        style="max-width:900px;margin:auto">
+
+
+        <div class="page-title">
+
+            <div>
+
+                <p class="muted">
+                    SELL AN ITEM
+                </p>
+
+
+                <h1>
+                    List your product.
+                </h1>
+
+
+                <p class="muted">
+                    Give other students all the information they need.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= PRODUCT FORM ================= -->
+
+        <form
+            class="form-card"
+            id="productForm">
+
+
+            <!-- Error / Information Message -->
+
+            <div
+                id="formMessage"
+
+                style="
+                    display:none;
+                    padding:12px;
+                    border-radius:10px;
+                    margin-bottom:15px;
+                    font-size:13px;
+                ">
+            </div>
+
+
+            <!-- PRODUCT NAME -->
+
+            <label>
+                Product Name *
+            </label>
+
+
+            <input
+                id="productName"
+
+                type="text"
+
+                required
+
+                placeholder="e.g. Data Structures Book">
+
+
+            <!-- CATEGORY + CONDITION -->
+
+            <div class="two-col">
+
+
+                <!-- CATEGORY -->
+
+                <div>
+
+                    <label>
+                        Category *
+                    </label>
+
+
+                    <select
+                        id="category"
+                        required>
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CONDITION -->
+
+                <div>
+
+                    <label>
+                        Condition *
+                    </label>
+
+
+                    <select
+                        id="condition"
+                        required>
+
+                        <option value="">
+                            Select condition
+                        </option>
+
+
+                        <option value="New">
+                            New
+                        </option>
+
+
+                        <option value="Like New">
+                            Like New
+                        </option>
+
+
+                        <option value="Good">
+                            Good
+                        </option>
+
+
+                        <option value="Fair">
+                            Fair
+                        </option>
+
+
+                        <option value="Poor">
+                            Poor
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <label>
+                Price (₹) *
+            </label>
+
+
+            <input
+                id="price"
+
+                type="number"
+
+                min="0"
+
+                step="0.01"
+
+                required
+
+                placeholder="500">
+
+
+            <!-- DESCRIPTION -->
+
+            <label>
+                Product Description *
+            </label>
+
+
+            <textarea
+                id="description"
+
+                rows="5"
+
+                required
+
+                placeholder="Describe condition, age, included items, etc."></textarea>
+
+
+            <!-- PRODUCT IMAGES -->
+
+            <label>
+                Product Images *
+            </label>
+
+
+            <div class="upload">
+
+                📷
+
+
+                <strong>
+                    Upload product photos
+                </strong>
+
+
+                <small>
+                    PNG, JPG or WEBP · Maximum 5 images · 5 MB each
+                </small>
+
+
+                <input
+                    id="images"
+
+                    type="file"
+
+                    accept="image/png,image/jpeg,image/webp"
+
+                    multiple
+
+                    required>
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <label>
+                Meeting / Pickup Location *
+            </label>
+
+
+            <input
+                id="location"
+
+                type="text"
+
+                required
+
+                placeholder="e.g. Main Gate, Library, Hostel Block A">
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <p
+                class="muted"
+                style="margin-top:20px;">
+
+                Your registered contact information
+                will be used for this listing.
+
+            </p>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+
+                class="primary-btn full"
+
+                id="publishButton">
+
+                Publish Product
+
+            </button>
+
+
+        </form>
+
+    </main>
+
+
+    <!-- ================= SUCCESS MODAL ================= -->
+
+    <div
+        id="successModal"
+
+        class="success-modal"
+
+        aria-hidden="true">
+
+
+        <div
+            class="success-card"
+
+            role="dialog"
+
+            aria-modal="true"
+
+
+            <!-- Success Icon -->
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+
+            <!-- Heading -->
+
+            <h2>
+                Product Published!
+            </h2>
+
+
+            <!-- Description -->
+
+            <p>
+                Your product has been successfully
+                listed on Campus Marketplace.
+            </p>
+
+
+            <!-- Thank You -->
+
+            <strong>
+                Thank you for using Campus Marketplace!
+            </strong>
+
+
+            <!-- Redirect -->
+
+            <small>
+                Redirecting to Browse Products...
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Campus Marketplace |
+        Buy • Sell • Exchange
+
+    </footer>
+
+
+    <!-- ================= SUPABASE CODE ================= -->
+
+    <script>
+
+
+        /*
+        ============================================================
+        SUPABASE CONFIGURATION
+        ============================================================
+        */
+
+        const SUPABASE_URL =
+            "https://asgtvuynrhgjqhibwzgq.supabase.co";
+
+
+        const SUPABASE_ANON_KEY =
+            "sb_publishable_x_awQpIEjy4eEpKR6boBvg_p-69zGuz";
+
+
+        const supabaseClient =
+            window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_ANON_KEY
+            );
+
+
+
+        /*
+        ============================================================
+        HTML ELEMENTS
+        ============================================================
+        */
+
+        const form =
+            document.getElementById(
+                "productForm"
+            );
+
+
+        const message =
+            document.getElementById(
+                "formMessage"
+            );
+
+
+        const categorySelect =
+            document.getElementById(
+                "category"
+            );
+
+
+        const publishButton =
+            document.getElementById(
+                "publishButton"
+            );
+
+
+        const successModal =
+            document.getElementById(
+                "successModal"
+            );
+
+
+
+        /*
+        ============================================================
+        SHOW ERROR / INFORMATION MESSAGE
+        ============================================================
+        */
+
+        function showMessage(
+            text,
+            success = false
+        ) {
+
+            message.textContent =
+                text;
+
+
+            message.style.display =
+                "block";
+
+
+            if (success) {
+
+                message.style.background =
+                    "#e8f5e9";
+
+                message.style.color =
+                    "#2e7d32";
+
+            }
+
+            else {
+
+                message.style.background =
+                    "#ffebee";
+
+                message.style.color =
+                    "#c62828";
+
+            }
+
+        }
+
+
+
+        /*
+        ============================================================
+        LOAD CATEGORIES FROM SUPABASE
+        ============================================================
+        */
+
+        async function loadCategories() {
+
+
+            const {
+                data,
+                error
+            } = await supabaseClient
+
+                .from("categories")
+
+                .select(
+                    "id, name"
+                )
+
+                .order("id");
+
+
+            if (error) {
+
+                console.error(
+                    "Category loading error:",
+                    error
+                );
+
+
+                showMessage(
+                    "Could not load product categories."
+                );
+
+
+                return;
+
+            }
+
+
+            /*
+            Clear dropdown
+            */
+
+            categorySelect.innerHTML =
+                '<option value="">Select category</option>';
+
+
+            /*
+            Add categories
+            */
+
+            data.forEach(
+                category => {
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+
+                    option.value =
+                        category.name;
+
+
+                    option.textContent =
+                        category.name;
+
+
+                    categorySelect.appendChild(
+                        option
+                    );
+
+                }
+            );
+
+        }
+
+
+
+        /*
+        ============================================================
+        LOAD CATEGORIES WHEN PAGE OPENS
+        ============================================================
+        */
+
+        loadCategories();
+
+
+
+        /*
+        ============================================================
+        FORM SUBMIT
+        ============================================================
+        */
+
+        form.addEventListener(
+            "submit",
+            async function (event) {
+
+
+                event.preventDefault();
+
+
+
+                /*
+                ----------------------------------------------------
+                BUTTON
+                ----------------------------------------------------
+                */
+
+                const originalButtonText =
+                    publishButton.textContent;
+
+
+
+                /*
+                ----------------------------------------------------
+                FORM VALUES
+                ----------------------------------------------------
+                */
+
+                const name =
+                    document
+                        .getElementById(
+                            "productName"
+                        )
+                        .value
+                        .trim();
+
+
+                const category =
+                    document
+                        .getElementById(
+                            "category"
+                        )
+                        .value;
+
+
+                const condition =
+                    document
+                        .getElementById(
+                            "condition"
+                        )
+                        .value;
+
+
+                const price =
+                    Number(
+                        document
+                            .getElementById(
+                                "price"
+                            )
+                            .value
+                    );
+
+
+                const description =
+                    document
+                        .getElementById(
+                            "description"
+                        )
+                        .value
+                        .trim();
+
+
+                const location =
+                    document
+                        .getElementById(
+                            "location"
+                        )
+                        .value
+                        .trim();
+
+
+                const imageFiles =
+                    Array.from(
+                        document
+                            .getElementById(
+                                "images"
+                            )
+                            .files
+                    );
+
+
+
+                /*
+                ----------------------------------------------------
+                VALIDATION
+                ----------------------------------------------------
+                */
+
+                if (
+                    !name ||
+                    !category ||
+                    !condition ||
+                    !description ||
+                    !location ||
+                    !Number.isFinite(price)
+                ) {
+
+                    showMessage(
+                        "Please fill in all required fields."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                /*
+                ----------------------------------------------------
+                IMAGE COUNT
+                ----------------------------------------------------
+                */
+
+                if (
+                    imageFiles.length === 0
+                ) {
+
+                    showMessage(
+                        "Please select at least one product image."
+                    );
+
+
+                    return;
+
+                }
+
+
+                if (
+                    imageFiles.length > 5
+                ) {
+
+                    showMessage(
+                        "You can upload a maximum of 5 images."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                /*
+                ----------------------------------------------------
+                IMAGE TYPE
+                ----------------------------------------------------
+                */
+
+                const allowedTypes = [
+
+                    "image/jpeg",
+
+                    "image/png",
+
+                    "image/webp"
+
+                ];
+
+
+                const invalidFile =
+                    imageFiles.find(
+                        file =>
+                            !allowedTypes.includes(
+                                file.type
+                            )
+                    );
+
+
+                if (invalidFile) {
+
+                    showMessage(
+                        "Only JPG, PNG and WEBP images are allowed."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                /*
+                ----------------------------------------------------
+                IMAGE SIZE
+                ----------------------------------------------------
+                */
+
+                const largeFile =
+                    imageFiles.find(
+                        file =>
+                            file.size >
+                            5 *
+                            1024 *
+                            1024
+                    );
+
+
+                if (largeFile) {
+
+                    showMessage(
+                        "Each image must be 5 MB or smaller."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                /*
+                ----------------------------------------------------
+                DISABLE BUTTON
+                ----------------------------------------------------
+                */
+
+                publishButton.disabled =
+                    true;
+
+
+                publishButton.textContent =
+                    "Publishing...";
+
+
+
+                let productId =
+                    null;
+
+
+                const uploadedPaths =
+                    [];
+
+
+
+                try {
+
+
+                    /*
+                    =================================================
+                    STEP 1
+                    GET LOGGED-IN USER
+                    =================================================
+                    */
+
+                    const {
+
+                        data: {
+                            user
+                        },
+
+                        error: userError
+
+                    } =
+                        await supabaseClient
+                            .auth
+                            .getUser();
+
+
+                    if (userError) {
+
+                        console.error(
+                            "User error:",
+                            userError
+                        );
+
+
+                        throw new Error(
+                            "Could not verify your login."
+                        );
+
+                    }
+
+
+                    if (!user) {
+
+                        throw new Error(
+                            "Please sign in before listing a product."
+                        );
+
+                    }
+
+
+
+                    /*
+                    =================================================
+                    STEP 2
+                    GET PROFILE
+                    =================================================
+                    */
+
+                    const {
+
+                        data: profile,
+
+                        error: profileError
+
+                    } =
+                        await supabaseClient
+
+                            .from(
+                                "profiles"
+                            )
+
+                            .select(
+                                "email, mobile"
+                            )
+
+                            .eq(
+                                "id",
+                                user.id
+                            )
+
+                            .single();
+
+
+                    if (profileError) {
+
+                        console.error(
+                            "Profile error:",
+                            profileError
+                        );
+
+
+                        throw new Error(
+                            "Your student profile could not be found."
+                        );
+
+                    }
+
+
+
+                    /*
+                    =================================================
+                    CONTACT + EMAIL
+                    =================================================
+                    */
+
+                    const contact =
+                        profile.mobile ||
+                        "";
+
+
+                    const email =
+                        profile.email ||
+                        user.email ||
+                        "";
+
+
+                    if (
+                        !contact ||
+                        !email
+                    ) {
+
+                        throw new Error(
+                            "Your profile is missing contact information. Please update your profile first."
+                        );
+
+                    }
+
+
+
+                    /*
+                    =================================================
+                    STEP 3
+                    CREATE PRODUCT
+                    =================================================
+                    */
+
+                    const {
+
+                        data: product,
+
+                        error: productError
+
+                    } =
+                        await supabaseClient
+
+                            .from(
+                                "products"
+                            )
+
+                            .insert({
+
+                                seller_id:
+                                    user.id,
+
+                                name:
+                                    name,
+
+                                category:
+                                    category,
+
+                                condition:
+                                    condition,
+
+                                price:
+                                    price,
+
+                                contact:
+                                    contact,
+
+                                email:
+                                    email,
+
+                                location:
+                                    location,
+
+                                description:
+                                    description,
+
+                                status:
+                                    "available"
+
+                            })
+
+                            .select()
+
+                            .single();
+
+
+                    if (productError) {
+
+                        console.error(
+                            "Product insert error:",
+                            productError
+                        );
+
+
+                        throw new Error(
+                            productError.message
+                        );
+
+                    }
+
+
+                    productId =
+                        product.id;
+
+
+
+                    /*
+                    =================================================
+                    STEP 4
+                    UPLOAD IMAGES
+                    =================================================
+                    */
+
+                    for (
+                        let i = 0;
+
+                        i < imageFiles.length;
+
+                        i++
+                    ) {
+
+
+                        const file =
+                            imageFiles[i];
+
+
+                        const extension =
+                            file.name
+
+                                .split(".")
+
+                                .pop()
+
+                                .toLowerCase();
+
+
+                        /*
+                        USER_ID /
+                        PRODUCT_ID /
+                        IMAGE
+                        */
+
+                        const filePath =
+                            `${user.id}/${productId}/${crypto.randomUUID()}.${extension}`;
+
+
+
+                        /*
+                        UPLOAD
+                        */
+
+                        const {
+
+                            error: uploadError
+
+                        } =
+                            await supabaseClient
+
+                                .storage
+
+                                .from(
+                                    "product-images"
+                                )
+
+                                .upload(
+
+                                    filePath,
+
+                                    file,
+
+                                    {
+
+                                        cacheControl:
+                                            "3600",
+
+                                        upsert:
+                                            false,
+
+                                        contentType:
+                                            file.type
+
+                                    }
+
+                                );
+
+
+                        if (uploadError) {
+
+                            console.error(
+                                "Image upload error:",
+                                uploadError
+                            );
+
+
+                            throw new Error(
+                                "Image upload failed: " +
+                                uploadError.message
+                            );
+
+                        }
+
+
+                        uploadedPaths.push(
+                            filePath
+                        );
+
+
+
+                        /*
+                        =================================================
+                        STEP 5
+                        SAVE IMAGE RECORD
+                        =================================================
+                        */
+
+                        const {
+
+                            error:
+                                imageRecordError
+
+                        } =
+                            await supabaseClient
+
+                                .from(
+                                    "product_images"
+                                )
+
+                                .insert({
+
+                                    product_id:
+                                        productId,
+
+                                    storage_path:
+                                        filePath,
+
+                                    display_order:
+                                        i
+
+                                });
+
+
+                        if (
+                            imageRecordError
+                        ) {
+
+                            console.error(
+                                "Image record error:",
+                                imageRecordError
+                            );
+
+
+                            throw new Error(
+                                "Could not save image information: " +
+                                imageRecordError.message
+                            );
+
+                        }
+
+                    }
+
+
+
+                    /*
+                    =================================================
+                    STEP 6
+                    SAVE FIRST IMAGE URL
+                    =================================================
+                    */
+
+                    if (
+                        uploadedPaths.length >
+                        0
+                    ) {
+
+
+                        const {
+
+                            data:
+                                publicUrlData
+
+                        } =
+                            supabaseClient
+
+                                .storage
+
+                                .from(
+                                    "product-images"
+                                )
+
+                                .getPublicUrl(
+                                    uploadedPaths[0]
+                                );
+
+
+                        const {
+
+                            error:
+                                imageUrlError
+
+                        } =
+                            await supabaseClient
+
+                                .from(
+                                    "products"
+                                )
+
+                                .update({
+
+                                    image_url:
+                                        publicUrlData.publicUrl
+
+                                })
+
+                                .eq(
+                                    "id",
+                                    productId
+                                );
+
+
+                        if (
+                            imageUrlError
+                        ) {
+
+                            console.warn(
+                                "Could not save image URL:",
+                                imageUrlError
+                            );
+
+                        }
+
+                    }
+
+
+
+                    /*
+                    =================================================
+                    SUCCESS
+                    =================================================
+                    */
+
+                    form.reset();
+
+
+                    /*
+                    Show success card
+                    */
+
+                    successModal.classList.add(
+                        "show"
+                    );
+
+
+                    successModal.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
+
+                    /*
+                    Redirect after 2.8 seconds
+                    */
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "products.html";
+
+                        },
+                        2800
+                    );
+
+
+                }
+
+
+                /*
+                ====================================================
+                ERROR
+                ====================================================
+                */
+
+                catch (error) {
+
+
+                    console.error(
+                        "Add product error:",
+                        error
+                    );
+
+
+
+                    /*
+                    ------------------------------------------------
+                    CLEANUP STORAGE
+                    ------------------------------------------------
+                    */
+
+                    if (
+                        uploadedPaths.length >
+                        0
+                    ) {
+
+                        await supabaseClient
+
+                            .storage
+
+                            .from(
+                                "product-images"
+                            )
+
+                            .remove(
+                                uploadedPaths
+                            );
+
+                    }
+
+
+
+                    /*
+                    ------------------------------------------------
+                    CLEANUP IMAGE RECORDS
+                    ------------------------------------------------
+                    */
+
+                    if (productId) {
+
+                        await supabaseClient
+
+                            .from(
+                                "product_images"
+                            )
+
+                            .delete()
+
+                            .eq(
+                                "product_id",
+                                productId
+                            );
+
+
+
+                        /*
+                        --------------------------------------------
+                        CLEANUP PRODUCT
+                        --------------------------------------------
+                        */
+
+                        await supabaseClient
+
+                            .from(
+                                "products"
+                            )
+
+                            .delete()
+
+                            .eq(
+                                "id",
+                                productId
+                            );
+
+                    }
+
+
+
+                    /*
+                    Show error
+                    */
+
+                    showMessage(
+
+                        error.message ||
+
+                        "Something went wrong. Please try again."
+
+                    );
+
+                }
+
+
+                finally {
+
+
+                    /*
+                    Re-enable button
+                    */
+
+                    publishButton.disabled =
+                        false;
+
+
+                    publishButton.textContent =
+                        originalButtonText;
+
+                }
+
+            }
+
+        );
+
+    </script>
+
+
+</body>
+
+</html>

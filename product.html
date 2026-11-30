@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Product Details | Campus Marketplace
+    </title>
+
+
+    <!-- =========================================
+         GOOGLE FONT
+    ========================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- =========================================
+         SUPABASE
+    ========================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+
+    <!-- =========================================
+         RAZORPAY CHECKOUT
+    ========================================== -->
+
+    <script
+        src="https://checkout.razorpay.com/v1/checkout.js">
+    </script>
+
+
+    <!-- =========================================
+         CSS
+    ========================================== -->
+
+    
+<style>
+:root{
+  --navy:#12365a;
+  --navy-dark:#0d2944;
+  --teal:#08a7a7;
+  --teal-dark:#078d8d;
+  --mint:#e9fbfb;
+  --bg:#f6fbfb;
+  --text:#17324d;
+  --muted:#6f8292;
+  --border:#dcebec;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(18,54,90,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 5%;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  gap:24px;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.logo{
+  font-size:21px;
+  font-weight:700;
+  color:var(--navy);
+  white-space:nowrap;
+  letter-spacing:-.3px;
+}
+nav{display:flex;align-items:center;gap:25px}
+nav a{
+  position:relative;
+  text-decoration:none;
+  color:#607486;
+  font-size:13px;
+  font-weight:500;
+  transition:.2s ease;
+}
+nav a:hover,nav a.active{color:var(--teal)}
+nav a.active{font-weight:600}
+nav a.active::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-8px;
+  height:2px;
+  background:var(--teal);
+  border-radius:10px;
+}
+.buttons{display:flex;align-items:center;gap:9px}
+.login,.signup{
+  text-decoration:none;
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s ease;
+}
+.login{border:1px solid #cfe0e5;color:var(--navy);background:#fff}
+.login:hover{background:var(--mint);border-color:#b9dfe0}
+.signup{background:var(--teal);color:#fff}
+.signup:hover{background:var(--teal-dark)}
+.page{
+  width:90%;
+  max-width:1150px;
+  margin:42px auto 70px;
+}
+.page-title{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:25px;
+  margin-bottom:28px;
+}
+.page-title h1{
+  margin:4px 0 8px;
+  color:var(--navy);
+  font-size:30px;
+  line-height:1.25;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+.page-title .muted:first-child{
+  margin:0;
+  color:var(--teal);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+}
+.muted{color:var(--muted)}
+.page-title .muted:last-child{margin:0;font-size:13px}
+.primary-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:11px 18px;
+  border:1px solid var(--teal);
+  border-radius:10px;
+  background:var(--teal);
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.primary-btn:hover{
+  background:var(--teal-dark);
+  border-color:var(--teal-dark);
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(8,167,167,.18);
+}
+.filters{
+  display:grid;
+  grid-template-columns:1fr 230px;
+  gap:12px;
+  margin-bottom:28px;
+}
+.filters input,.filters select{
+  width:100%;
+  min-height:48px;
+  padding:12px 15px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#fff;
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  outline:none;
+}
+.filters input:focus,.filters select:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(8,167,167,.10);
+}
+.product-grid,.wishlist-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:22px;
+}
+.product-card,.wishlist-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(18,54,90,.05);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.product-card:hover,.wishlist-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+  border-color:#c9e3e4;
+}
+.product-img,.wishlist-image{
+  height:220px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--mint);
+}
+.product-img img,.wishlist-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.product-body,.wishlist-body{padding:18px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  background:var(--mint);
+  color:var(--teal-dark);
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.product-body h3,.wishlist-body h3{
+  margin:11px 0 6px;
+  color:var(--navy);
+  font-size:17px;
+  line-height:1.4;
+}
+.product-body p,.wishlist-body p{
+  margin:0;
+  font-size:12px;
+  line-height:1.6;
+}
+.product-bottom,.wishlist-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:18px;
+}
+.product-bottom strong,.wishlist-bottom strong{
+  color:var(--navy);
+  font-size:18px;
+}
+.product-bottom a,.wishlist-bottom a{
+  text-decoration:none;
+  color:var(--teal);
+  font-size:12px;
+  font-weight:600;
+}
+.product-bottom a:hover,.wishlist-bottom a:hover{text-decoration:underline}
+.products-message,.wishlist-message,.loading,.loading-text{
+  grid-column:1/-1;
+  text-align:center;
+  padding:70px 20px;
+  color:var(--muted);
+}
+.products-message h2,.wishlist-message h2{
+  color:var(--navy);
+  margin:0 0 10px;
+  font-size:20px;
+}
+.products-message p,.wishlist-message p{margin:0 0 25px;font-size:13px}
+.remove-wishlist{
+  margin-top:14px;
+  border:1px solid #f0d0d0;
+  background:#fff7f7;
+  color:#c62828;
+  border-radius:9px;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  padding:8px 11px;
+}
+.remove-wishlist:hover{background:#fff0f0}
+
+/* Product details */
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-bottom:28px;
+  color:var(--teal-dark);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s ease;
+}
+.back:hover{color:var(--navy);transform:translateX(-2px)}
+.detail{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:42px;
+  align-items:start;
+}
+.detail-image{
+  min-height:450px;
+  background:var(--mint);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--shadow);
+}
+.detail-image img{
+  width:100%;
+  height:100%;
+  min-height:450px;
+  object-fit:cover;
+  display:block;
+}
+.detail-info{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+.detail-info h1{
+  margin:15px 0 8px;
+  font-size:30px;
+  line-height:1.3;
+  font-weight:700;
+  letter-spacing:-.5px;
+  color:var(--navy);
+}
+.price{
+  margin-top:12px;
+  font-size:29px;
+  font-weight:700;
+  color:var(--teal-dark);
+}
+#productCondition{font-size:13px}
+#productDescription{color:var(--muted);font-size:13px;line-height:1.8}
+.seller{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:25px;
+  padding:15px;
+  background:var(--mint);
+  border:1px solid #d4eeee;
+  border-radius:13px;
+}
+.seller .avatar{
+  width:46px;height:46px;flex-shrink:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#fff;font-weight:600;font-size:17px;
+}
+.seller strong{display:block;color:var(--navy);font-size:14px;font-weight:600}
+.seller small{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.location{
+  margin-top:15px;
+  padding:13px 15px;
+  background:#f8fcfc;
+  border:1px solid var(--border);
+  border-radius:11px;
+  color:var(--muted);
+  font-size:12px;
+}
+.location strong{color:var(--navy)}
+#productStatus{
+  display:inline-flex;
+  align-items:center;
+  margin-top:17px!important;
+  padding:6px 11px;
+  border-radius:20px;
+  background:var(--mint);
+  color:var(--teal-dark);
+  font-size:11px!important;
+  font-weight:700!important;
+}
+#buyAction{margin-top:18px}
+#buyNowButton{
+  width:100%;min-height:49px;border:none;border-radius:10px;
+  background:var(--teal);color:#fff;font-family:'Poppins',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:.2s ease;
+}
+#buyNowButton:hover:not(:disabled){
+  background:var(--teal-dark);
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(8,167,167,.18);
+}
+#buyNowButton:disabled{opacity:.6;cursor:not-allowed}
+.product-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+}
+.product-actions>*{width:100%}
+.product-actions .primary-btn{
+  background:#fff;color:var(--navy);border-color:var(--border);
+}
+.product-actions .primary-btn:hover{
+  background:var(--mint);border-color:#b9dfe0;color:var(--teal-dark);
+}
+.wishlist-btn{
+  min-height:46px;border:1px solid var(--border);background:#fff;color:var(--navy);
+  border-radius:10px;padding:12px 16px;font-family:'Poppins',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer;transition:.2s ease;
+}
+.wishlist-btn:hover{background:var(--mint);border-color:#b9dfe0;color:var(--teal-dark)}
+.wishlist-btn.saved{
+  background:var(--mint);color:var(--teal-dark);border-color:#a9dada;
+}
+.wishlist-btn:disabled{opacity:.6;cursor:not-allowed}
+.page-message{text-align:center;padding:90px 20px}
+.page-message h2{margin:0 0 10px;font-size:22px;font-weight:600;color:var(--navy)}
+.page-message p{color:var(--muted);margin-bottom:25px;font-size:13px}
+footer{
+  text-align:center;
+  padding:28px 20px;
+  border-top:1px solid var(--border);
+  background:#fff;
+  color:#7b8d9b;
+  font-size:12px;
+}
+@media(max-width:850px){
+  header{flex-wrap:wrap;justify-content:center}
+  .logo{width:100%;text-align:center}
+  nav{order:2;justify-content:center;flex-wrap:wrap;gap:16px}
+  .buttons{order:3}
+  .detail{grid-template-columns:1fr;gap:25px}
+  .detail-image,.detail-image img{min-height:380px}
+}
+@media(max-width:700px){
+  .page-title{align-items:flex-start;flex-direction:column}
+  .filters{grid-template-columns:1fr}
+  .product-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:600px){
+  header{padding:18px 4%}
+  .page{width:92%;margin-top:28px}
+  nav{gap:12px}
+  nav a{font-size:12px}
+  .buttons{display:none}
+  .detail-info{padding:22px}
+  .detail-info h1{font-size:25px}
+  .price{font-size:25px}
+  .detail-image,.detail-image img{min-height:300px}
+  .detail-image{border-radius:14px}
+  .product-actions{grid-template-columns:1fr}
+}
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+
+    <div class="logo">
+
+        Campus Marketplace
+
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+
+            Home
+
+        </a>
+
+
+        <a
+            href="products.html"
+            class="active">
+
+            Browse
+
+        </a>
+
+
+        <a href="add product.html">
+
+            Sell
+
+        </a>
+
+
+        <a href="chat.html">
+
+            Chat
+
+        </a>
+
+
+        <a href="wishlist.html">
+
+            ♡ Wishlist
+
+        </a>
+
+    </nav>
+
+
+    <div class="buttons">
+
+        <a
+            href="login.html"
+            class="login">
+
+            Sign In
+
+        </a>
+
+
+        <a
+            href="signup.html"
+            class="signup">
+
+            Sign Up
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="page">
+
+
+    <a
+        class="back"
+        href="products.html">
+
+        ← Back to products
+
+    </a>
+
+
+    <!-- =====================================
+         LOADING
+    ====================================== -->
+
+    <div
+        id="loading"
+        class="page-message">
+
+        <h2>
+
+            Loading product...
+
+        </h2>
+
+
+        <p>
+
+            Please wait.
+
+        </p>
+
+    </div>
+
+
+    <!-- =====================================
+         ERROR
+    ====================================== -->
+
+    <div
+        id="errorMessage"
+        class="page-message"
+        style="display:none;">
+
+        <h2>
+
+            Product not found
+
+        </h2>
+
+
+        <p id="errorText">
+
+            This product could not be loaded.
+
+        </p>
+
+
+        <a
+            href="products.html"
+            class="primary-btn">
+
+            Browse Products
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         PRODUCT
+    ====================================== -->
+
+    <section
+        id="productSection"
+        class="detail"
+        style="display:none;">
+
+
+        <!-- =================================
+             IMAGE
+        ================================== -->
+
+        <div
+            class="detail-image"
+            id="productImage">
+
+        </div>
+
+
+        <!-- =================================
+             DETAILS
+        ================================== -->
+
+        <div class="detail-info">
+
+
+            <span
+                class="tag"
+                id="productCategory">
+
+            </span>
+
+
+            <h1
+                id="productName">
+
+            </h1>
+
+
+            <div
+                class="price"
+                id="productPrice">
+
+            </div>
+
+
+            <p
+                class="muted"
+                id="productCondition"
+                style="margin-top:8px;">
+
+            </p>
+
+
+            <p
+                class="muted"
+                id="productDescription"
+                style="
+                    margin-top:15px;
+                    line-height:1.8;
+                ">
+
+            </p>
+
+
+            <!-- =================================
+                 SELLER
+            ================================== -->
+
+            <div class="seller">
+
+
+                <div
+                    class="avatar"
+                    id="sellerAvatar">
+
+                    S
+
+                </div>
+
+
+                <div>
+
+                    <strong
+                        id="sellerName">
+
+                        Student Seller
+
+                    </strong>
+
+
+                    <small
+                        id="sellerEmail">
+
+                        Verified student · Campus member
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 LOCATION
+            ================================== -->
+
+            <div
+                class="location"
+                id="productLocation">
+
+            </div>
+
+
+            <!-- =================================
+                 STATUS
+            ================================== -->
+
+            <p
+                id="productStatus">
+
+            </p>
+
+
+            <!-- =================================
+                 BUY NOW
+            ================================== -->
+
+            <div
+                id="buyAction">
+
+                <button
+                    id="buyNowButton"
+                    type="button">
+
+                    Buy Now • Secure Checkout
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 CHAT + WISHLIST
+            ================================== -->
+
+            <div class="product-actions">
+
+
+                <!-- CHAT -->
+
+                <a
+                    id="chatSellerButton"
+                    href="#"
+                    class="primary-btn">
+
+                    Chat with Seller
+
+                </a>
+
+
+                <!-- WISHLIST -->
+
+                <button
+                    id="wishlistButton"
+                    type="button"
+                    class="wishlist-btn">
+
+                    ♡ Add to Wishlist
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    © 2026 Campus Marketplace |
+    Buy • Sell • Exchange
+
+</footer>
+
+
+<script>
+
+
+/* =========================================
+   SUPABASE
+========================================= */
+
+const SUPABASE_URL =
+    "https://asgtvuynrhgjqhibwzgq.supabase.co";
+
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_x_awQpIEjy4eEpKR6boBvg_p-69zGuz";
+
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+/* =========================================
+   GET PRODUCT ID
+========================================= */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const productId =
+    params.get("id");
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+
+const errorMessage =
+    document.getElementById(
+        "errorMessage"
+    );
+
+
+const errorText =
+    document.getElementById(
+        "errorText"
+    );
+
+
+const productSection =
+    document.getElementById(
+        "productSection"
+    );
+
+
+const productImage =
+    document.getElementById(
+        "productImage"
+    );
+
+
+const productCategory =
+    document.getElementById(
+        "productCategory"
+    );
+
+
+const productName =
+    document.getElementById(
+        "productName"
+    );
+
+
+const productPrice =
+    document.getElementById(
+        "productPrice"
+    );
+
+
+const productCondition =
+    document.getElementById(
+        "productCondition"
+    );
+
+
+const productDescription =
+    document.getElementById(
+        "productDescription"
+    );
+
+
+const sellerName =
+    document.getElementById(
+        "sellerName"
+    );
+
+
+const sellerEmail =
+    document.getElementById(
+        "sellerEmail"
+    );
+
+
+const sellerAvatar =
+    document.getElementById(
+        "sellerAvatar"
+    );
+
+
+const productLocation =
+    document.getElementById(
+        "productLocation"
+    );
+
+
+const productStatus =
+    document.getElementById(
+        "productStatus"
+    );
+
+
+const chatSellerButton =
+    document.getElementById(
+        "chatSellerButton"
+    );
+
+
+const wishlistButton =
+    document.getElementById(
+        "wishlistButton"
+    );
+
+
+const buyNowButton =
+    document.getElementById(
+        "buyNowButton"
+    );
+
+
+const buyAction =
+    document.getElementById(
+        "buyAction"
+    );
+
+
+/* =========================================
+   GLOBAL STATE
+========================================= */
+
+let currentUser = null;
+
+let wishlisted = false;
+
+let currentProduct = null;
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHTML(value) {
+
+    return String(
+        value ?? ""
+    )
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================
+   SHOW ERROR
+========================================= */
+
+function showError(text) {
+
+    loading.style.display =
+        "none";
+
+
+    productSection.style.display =
+        "none";
+
+
+    errorMessage.style.display =
+        "block";
+
+
+    errorText.textContent =
+        text;
+
+}
+
+
+/* =========================================
+   GET CURRENT USER
+========================================= */
+
+async function getCurrentUser() {
+
+    const {
+        data: {
+            user
+        }
+    } =
+        await supabaseClient
+            .auth
+            .getUser();
+
+
+    currentUser =
+        user || null;
+
+}
+
+
+/* =========================================
+   CHECK WISHLIST
+========================================= */
+
+async function checkWishlist() {
+
+    if (!currentUser) {
+
+        return;
+
+    }
+
+
+    const {
+        data,
+        error
+    } =
+        await supabaseClient
+
+            .from("wishlist")
+
+            .select("id")
+
+            .eq(
+                "user_id",
+                currentUser.id
+            )
+
+            .eq(
+                "product_id",
+                Number(productId)
+            )
+
+            .maybeSingle();
+
+
+    if (error) {
+
+        console.error(
+            "Wishlist check:",
+            error
+        );
+
+        return;
+
+    }
+
+
+    wishlisted =
+        !!data;
+
+
+    updateWishlistButton();
+
+}
+
+
+/* =========================================
+   UPDATE WISHLIST BUTTON
+========================================= */
+
+function updateWishlistButton() {
+
+    if (wishlisted) {
+
+        wishlistButton.textContent =
+            "♥ Saved to Wishlist";
+
+
+        wishlistButton.classList.add(
+            "saved"
+        );
+
+    }
+
+    else {
+
+        wishlistButton.textContent =
+            "♡ Add to Wishlist";
+
+
+        wishlistButton.classList.remove(
+            "saved"
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   WISHLIST BUTTON
+========================================= */
+
+wishlistButton.addEventListener(
+    "click",
+    async function() {
+
+
+        await getCurrentUser();
+
+
+        if (!currentUser) {
+
+            alert(
+                "Please sign in to use Wishlist."
+            );
+
+
+            window.location.href =
+                "login.html";
+
+
+            return;
+
+        }
+
+
+        wishlistButton.disabled =
+            true;
+
+
+        try {
+
+
+            /* =============================
+               REMOVE
+            ============================== */
+
+            if (wishlisted) {
+
+
+                const {
+                    error
+                } =
+                    await supabaseClient
+
+                        .from("wishlist")
+
+                        .delete()
+
+                        .eq(
+                            "user_id",
+                            currentUser.id
+                        )
+
+                        .eq(
+                            "product_id",
+                            Number(productId)
+                        );
+
+
+                if (error) {
+
+                    console.error(
+                        error
+                    );
+
+
+                    alert(
+                        "Could not remove from wishlist."
+                    );
+
+
+                    return;
+
+                }
+
+
+                wishlisted =
+                    false;
+
+
+                updateWishlistButton();
+
+
+                return;
+
+            }
+
+
+            /* =============================
+               ADD
+            ============================== */
+
+            const {
+                error
+            } =
+                await supabaseClient
+
+                    .from("wishlist")
+
+                    .insert({
+
+                        user_id:
+                            currentUser.id,
+
+                        product_id:
+                            Number(productId)
+
+                    });
+
+
+            if (error) {
+
+                console.error(
+                    error
+                );
+
+
+                if (
+                    error.code ===
+                    "23505"
+                ) {
+
+                    wishlisted =
+                        true;
+
+
+                    updateWishlistButton();
+
+                }
+
+                else {
+
+                    alert(
+                        "Could not add to wishlist."
+                    );
+
+                }
+
+
+                return;
+
+            }
+
+
+            wishlisted =
+                true;
+
+
+            updateWishlistButton();
+
+
+        }
+
+        finally {
+
+            wishlistButton.disabled =
+                false;
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   BUY NOW BUTTON
+========================================= */
+
+buyNowButton.addEventListener(
+    "click",
+    async function() {
+
+
+        /* =================================
+           GET CURRENT USER
+        ================================== */
+
+        await getCurrentUser();
+
+
+        /* =================================
+           LOGIN CHECK
+        ================================== */
+
+        if (!currentUser) {
+
+            alert(
+                "Please sign in before purchasing."
+            );
+
+
+            window.location.href =
+                "login.html";
+
+
+            return;
+
+        }
+
+
+        /* =================================
+           PRODUCT CHECK
+        ================================== */
+
+        if (!currentProduct) {
+
+            alert(
+                "Product information is not available."
+            );
+
+
+            return;
+
+        }
+
+
+        /* =================================
+           SELLER CHECK
+        ================================== */
+
+        if (
+            currentUser.id ===
+            currentProduct.seller_id
+        ) {
+
+            alert(
+                "You cannot purchase your own product."
+            );
+
+
+            return;
+
+        }
+
+
+        /* =================================
+           STATUS CHECK
+        ================================== */
+
+        if (
+            currentProduct.status !==
+            "available"
+        ) {
+
+            alert(
+                "This product is no longer available."
+            );
+
+
+            return;
+
+        }
+
+
+        /* =================================
+           DISABLE BUTTON
+        ================================== */
+
+        buyNowButton.disabled =
+            true;
+
+
+        buyNowButton.textContent =
+            "Creating Payment...";
+
+
+        try {
+
+
+            /* =================================
+               CREATE RAZORPAY ORDER
+            ================================== */
+
+            const {
+                data,
+                error
+            } =
+                await supabaseClient
+
+                    .functions
+
+                    .invoke(
+                        "create-razorpay-order",
+                        {
+                            body: {
+                                product_id:
+                                    Number(productId)
+                            }
+                        }
+                    );
+
+
+            if (error) {
+
+                console.error(
+                    "Create order error:",
+                    error
+                );
+
+
+                throw new Error(
+                    error.message ||
+                    "Could not create payment order."
+                );
+
+            }
+
+
+            if (
+                !data ||
+                !data.success
+            ) {
+
+                throw new Error(
+                    data?.error ||
+                    "Could not create payment order."
+                );
+
+            }
+
+
+            console.log(
+                "Marketplace order created:",
+                data
+            );
+
+
+            /* =================================
+               RAZORPAY OPTIONS
+            ================================== */
+
+            const options = {
+
+
+                key:
+                    data.key_id,
+
+
+                amount:
+                    data.amount,
+
+
+                currency:
+                    data.currency ||
+                    "INR",
+
+
+                name:
+                    "Campus Marketplace",
+
+
+                description:
+                    data.product_name ||
+                    "Campus Marketplace Purchase",
+
+
+                order_id:
+                    data.razorpay_order_id,
+
+
+                prefill: {
+
+                    email:
+                        currentUser.email ||
+                        ""
+
+                },
+
+
+                notes: {
+
+                    marketplace_order_id:
+                        data.order_id
+
+                },
+
+
+                theme: {
+
+                    color:
+                        "#111111"
+
+                },
+
+
+                /* =================================
+                   SUCCESS HANDLER
+                ================================== */
+
+                handler:
+                    async function(response) {
+
+
+                        console.log(
+                            "Razorpay response:",
+                            response
+                        );
+
+
+                        buyNowButton.disabled =
+                            true;
+
+
+                        buyNowButton.textContent =
+                            "Verifying Payment...";
+
+
+                        try {
+
+
+                            /* =============================
+                               VERIFY PAYMENT
+                            ============================== */
+
+                            const {
+                                data:
+                                    verifyData,
+                                error:
+                                    verifyError
+                            } =
+                                await supabaseClient
+
+                                    .functions
+
+                                    .invoke(
+                                        "verify-razorpay-payment",
+                                        {
+                                            body: {
+
+                                                /*
+                                                 * This is our
+                                                 * marketplace
+                                                 * order UUID.
+                                                 */
+
+                                                order_id:
+                                                    data.order_id,
+
+
+                                                /*
+                                                 * Razorpay
+                                                 * payment ID.
+                                                 */
+
+                                                razorpay_payment_id:
+                                                    response.razorpay_payment_id,
+
+
+                                                /*
+                                                 * Razorpay
+                                                 * order ID.
+                                                 */
+
+                                                razorpay_order_id:
+                                                    response.razorpay_order_id,
+
+
+                                                /*
+                                                 * Razorpay
+                                                 * signature.
+                                                 */
+
+                                                razorpay_signature:
+                                                    response.razorpay_signature
+
+                                            }
+                                        }
+                                    );
+
+
+                            /* =============================
+                               FUNCTION ERROR
+                            ============================== */
+
+                            if (verifyError) {
+
+                                console.error(
+                                    "Verification function error:",
+                                    verifyError
+                                );
+
+
+                                throw new Error(
+                                    verifyError.message ||
+                                    "Payment verification failed."
+                                );
+
+                            }
+
+
+                            /* =============================
+                               SERVER ERROR
+                            ============================== */
+
+                            if (
+                                !verifyData ||
+                                !verifyData.success
+                            ) {
+
+                                throw new Error(
+                                    verifyData?.error ||
+                                    "Payment verification failed."
+                                );
+
+                            }
+
+
+                            console.log(
+                                "Payment verification successful:",
+                                verifyData
+                            );
+
+
+                            /* =============================
+                               SUCCESS MESSAGE
+                            ============================== */
+
+                            alert(
+                                "Payment successful! The product has been purchased."
+                            );
+
+
+                            /*
+                             * Reload the page.
+                             *
+                             * After successful verification:
+                             *
+                             * products.status = sold
+                             *
+                             * orders.status = paid
+                             *
+                             * payments.status = paid
+                             */
+
+                            window.location.reload();
+
+
+                        }
+
+                        catch (error) {
+
+
+                            console.error(
+                                "Payment verification error:",
+                                error
+                            );
+
+
+                            alert(
+                                "Payment was completed, but verification failed. Please contact support."
+                            );
+
+
+                            buyNowButton.disabled =
+                                false;
+
+
+                            buyNowButton.textContent =
+                                "Buy Now • Secure Checkout";
+
+                        }
+
+                    },
+
+
+                /* =================================
+                   CHECKOUT CLOSED
+                ================================== */
+
+                modal: {
+
+                    ondismiss:
+                        function() {
+
+
+                            console.log(
+                                "Razorpay checkout closed."
+                            );
+
+
+                            buyNowButton.disabled =
+                                false;
+
+
+                            buyNowButton.textContent =
+                                "Buy Now • Secure Checkout";
+
+                        }
+
+                }
+
+            };
+
+
+            /* =================================
+               CREATE RAZORPAY INSTANCE
+            ================================== */
+
+            const razorpay =
+                new Razorpay(
+                    options
+                );
+
+
+            /* =================================
+               PAYMENT FAILED
+            ================================== */
+
+            razorpay.on(
+                "payment.failed",
+                function(response) {
+
+
+                    console.error(
+                        "Razorpay payment failed:",
+                        response
+                    );
+
+
+                    alert(
+                        "Payment failed. Please try again."
+                    );
+
+
+                    buyNowButton.disabled =
+                        false;
+
+
+                    buyNowButton.textContent =
+                        "Buy Now • Secure Checkout";
+
+                }
+            );
+
+
+            /* =================================
+               OPEN RAZORPAY
+            ================================== */
+
+            razorpay.open();
+
+        }
+
+
+        catch (error) {
+
+
+            console.error(
+                "Buy Now error:",
+                error
+            );
+
+
+            alert(
+                error.message ||
+                "Could not start payment."
+            );
+
+
+            buyNowButton.disabled =
+                false;
+
+
+            buyNowButton.textContent =
+                "Buy Now • Secure Checkout";
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   LOAD PRODUCT
+========================================= */
+
+async function loadProduct() {
+
+
+    /* =================================
+       PRODUCT ID CHECK
+    ================================== */
+
+    if (!productId) {
+
+        showError(
+            "No product was selected. Please open a product from the Browse page."
+        );
+
+
+        return;
+
+    }
+
+
+    /* =================================
+       CURRENT USER
+    ================================== */
+
+    await getCurrentUser();
+
+
+    /* =================================
+       GET PRODUCT
+    ================================== */
+
+    const {
+        data: product,
+        error
+    } =
+        await supabaseClient
+
+            .from("products")
+
+            .select(`
+                id,
+                seller_id,
+                name,
+                category,
+                condition,
+                price,
+                contact,
+                email,
+                location,
+                description,
+                image_url,
+                created_at,
+                status
+            `)
+
+            .eq(
+                "id",
+                productId
+            )
+
+            .single();
+
+
+    /* =================================
+       PRODUCT ERROR
+    ================================== */
+
+    if (
+        error ||
+        !product
+    ) {
+
+        console.error(
+            "Product loading error:",
+            error
+        );
+
+
+        showError(
+            "This product could not be found."
+        );
+
+
+        return;
+
+    }
+
+
+    /* =================================
+       SAVE PRODUCT
+    ================================== */
+
+    currentProduct =
+        product;
+
+
+    /* =================================
+       PRODUCT CATEGORY
+    ================================== */
+
+    productCategory.textContent =
+        product.category ||
+        "Other";
+
+
+    /* =================================
+       PRODUCT NAME
+    ================================== */
+
+    productName.textContent =
+        product.name ||
+        "Unnamed Product";
+
+
+    /* =================================
+       PRODUCT PRICE
+    ================================== */
+
+    productPrice.textContent =
+        "₹" +
+        Number(
+            product.price || 0
+        ).toLocaleString(
+            "en-IN"
+        );
+
+
+    /* =================================
+       PRODUCT CONDITION
+    ================================== */
+
+    productCondition.textContent =
+        "Condition: " +
+        (
+            product.condition ||
+            "Not specified"
+        );
+
+
+    /* =================================
+       PRODUCT DESCRIPTION
+    ================================== */
+
+    productDescription.textContent =
+        product.description ||
+        "No description available.";
+
+
+    /* =================================
+       LOCATION
+    ================================== */
+
+    productLocation.innerHTML = `
+
+        📍
+
+        <strong>
+            Pickup:
+        </strong>
+
+        ${escapeHTML(
+            product.location ||
+            "Campus location"
+        )}
+
+    `;
+
+
+    /* =================================
+       PRODUCT STATUS
+    ================================== */
+
+    if (
+        product.status ===
+        "available"
+    ) {
+
+
+        productStatus.textContent =
+            "✓ Available";
+
+
+        productStatus.style.color =
+            "#2e7d32";
+
+
+        productStatus.style.background =
+            "#f1f8f3";
+
+
+        /* =============================
+           SHOW BUY ACTION
+        ============================== */
+
+        buyAction.style.display =
+            "block";
+
+
+        buyNowButton.disabled =
+            false;
+
+
+        buyNowButton.textContent =
+            "Buy Now • Secure Checkout";
+
+    }
+
+    else {
+
+
+        productStatus.textContent =
+            "This product is no longer available.";
+
+
+        productStatus.style.color =
+            "#c62828";
+
+
+        productStatus.style.background =
+            "#fff5f5";
+
+
+        /* =============================
+           HIDE BUY
+        ============================== */
+
+        buyAction.style.display =
+            "none";
+
+
+        /* =============================
+           HIDE CHAT
+        ============================== */
+
+        chatSellerButton.style.display =
+            "none";
+
+
+        /* =============================
+           HIDE WISHLIST
+        ============================== */
+
+        wishlistButton.style.display =
+            "none";
+
+    }
+
+
+    /* =================================
+       PRODUCT IMAGE
+    ================================== */
+
+    if (
+        product.image_url
+    ) {
+
+
+        productImage.innerHTML = `
+
+            <img
+                src="${escapeHTML(
+                    product.image_url
+                )}"
+                alt="${escapeHTML(
+                    product.name
+                )}"
+            >
+
+        `;
+
+    }
+
+    else {
+
+
+        productImage.innerHTML = `
+
+            <div
+                style="
+                    font-size:70px;
+                ">
+
+                📦
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* =================================
+       SELLER PROFILE
+    ================================== */
+
+    const {
+        data: seller,
+        error: sellerError
+    } =
+        await supabaseClient
+
+            .from("profiles")
+
+            .select(`
+                first_name,
+                last_name,
+                email,
+                mobile
+            `)
+
+            .eq(
+                "id",
+                product.seller_id
+            )
+
+            .maybeSingle();
+
+
+    if (
+        seller &&
+        !sellerError
+    ) {
+
+
+        const name =
+
+            [
+                seller.first_name,
+                seller.last_name
+            ]
+
+                .filter(Boolean)
+
+                .join(" ");
+
+
+        sellerName.textContent =
+            name ||
+            "Student Seller";
+
+
+        sellerAvatar.textContent =
+
+            (
+                seller.first_name ||
+                "S"
+            )
+
+                .charAt(0)
+
+                .toUpperCase();
+
+
+        sellerEmail.textContent =
+
+            seller.email
+
+                ? "Verified student · " +
+                  seller.email
+
+                : "Verified student · Campus member";
+
+    }
+
+    else {
+
+
+        sellerName.textContent =
+            "Student Seller";
+
+
+        sellerAvatar.textContent =
+            "S";
+
+
+        sellerEmail.textContent =
+
+            product.email
+
+                ? "Campus member · " +
+                  product.email
+
+                : "Verified student · Campus member";
+
+    }
+
+
+    /* =================================
+       CHAT LINK
+    ================================== */
+
+    if (
+        currentUser &&
+        currentUser.id ===
+        product.seller_id
+    ) {
+
+
+        chatSellerButton.textContent =
+            "This is Your Product";
+
+
+        chatSellerButton.removeAttribute(
+            "href"
+        );
+
+
+        chatSellerButton.style.opacity =
+            "0.6";
+
+
+        chatSellerButton.style.pointerEvents =
+            "none";
+
+    }
+
+    else {
+
+
+        chatSellerButton.href =
+            "chat.html?product_id=" +
+            encodeURIComponent(
+                product.id
+            );
+
+    }
+
+
+    /* =================================
+       WISHLIST
+    ================================== */
+
+    await checkWishlist();
+
+
+    /* =================================
+       SHOW PRODUCT
+    ================================== */
+
+    loading.style.display =
+        "none";
+
+
+    productSection.style.display =
+        "grid";
+
+}
+
+
+/* =========================================
+   START
+========================================= */
+
+loadProduct();
+
+
+</script>
+
+
+</body>
+
+</html>

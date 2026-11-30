@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        My Wishlist | Campus Marketplace
+    </title>
+
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+<!-- Supabase -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    
+<style>
+:root{
+  --navy:#12365a;
+  --navy-dark:#0d2944;
+  --teal:#08a7a7;
+  --teal-dark:#078d8d;
+  --mint:#e9fbfb;
+  --bg:#f6fbfb;
+  --text:#17324d;
+  --muted:#6f8292;
+  --border:#dcebec;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(18,54,90,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 5%;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  gap:24px;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.logo{
+  font-size:21px;
+  font-weight:700;
+  color:var(--navy);
+  white-space:nowrap;
+  letter-spacing:-.3px;
+}
+nav{display:flex;align-items:center;gap:25px}
+nav a{
+  position:relative;
+  text-decoration:none;
+  color:#607486;
+  font-size:13px;
+  font-weight:500;
+  transition:.2s ease;
+}
+nav a:hover,nav a.active{color:var(--teal)}
+nav a.active{font-weight:600}
+nav a.active::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-8px;
+  height:2px;
+  background:var(--teal);
+  border-radius:10px;
+}
+.buttons{display:flex;align-items:center;gap:9px}
+.login,.signup{
+  text-decoration:none;
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s ease;
+}
+.login{border:1px solid #cfe0e5;color:var(--navy);background:#fff}
+.login:hover{background:var(--mint);border-color:#b9dfe0}
+.signup{background:var(--teal);color:#fff}
+.signup:hover{background:var(--teal-dark)}
+.page{
+  width:90%;
+  max-width:1150px;
+  margin:42px auto 70px;
+}
+.page-title{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:25px;
+  margin-bottom:28px;
+}
+.page-title h1{
+  margin:4px 0 8px;
+  color:var(--navy);
+  font-size:30px;
+  line-height:1.25;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+.page-title .muted:first-child{
+  margin:0;
+  color:var(--teal);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+}
+.muted{color:var(--muted)}
+.page-title .muted:last-child{margin:0;font-size:13px}
+.primary-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:11px 18px;
+  border:1px solid var(--teal);
+  border-radius:10px;
+  background:var(--teal);
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.primary-btn:hover{
+  background:var(--teal-dark);
+  border-color:var(--teal-dark);
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(8,167,167,.18);
+}
+.filters{
+  display:grid;
+  grid-template-columns:1fr 230px;
+  gap:12px;
+  margin-bottom:28px;
+}
+.filters input,.filters select{
+  width:100%;
+  min-height:48px;
+  padding:12px 15px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#fff;
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  outline:none;
+}
+.filters input:focus,.filters select:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(8,167,167,.10);
+}
+.product-grid,.wishlist-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:22px;
+}
+.product-card,.wishlist-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(18,54,90,.05);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.product-card:hover,.wishlist-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+  border-color:#c9e3e4;
+}
+.product-img,.wishlist-image{
+  height:220px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--mint);
+}
+.product-img img,.wishlist-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.product-body,.wishlist-body{padding:18px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  background:var(--mint);
+  color:var(--teal-dark);
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.product-body h3,.wishlist-body h3{
+  margin:11px 0 6px;
+  color:var(--navy);
+  font-size:17px;
+  line-height:1.4;
+}
+.product-body p,.wishlist-body p{
+  margin:0;
+  font-size:12px;
+  line-height:1.6;
+}
+.product-bottom,.wishlist-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:18px;
+}
+.product-bottom strong,.wishlist-bottom strong{
+  color:var(--navy);
+  font-size:18px;
+}
+.product-bottom a,.wishlist-bottom a{
+  text-decoration:none;
+  color:var(--teal);
+  font-size:12px;
+  font-weight:600;
+}
+.product-bottom a:hover,.wishlist-bottom a:hover{text-decoration:underline}
+.products-message,.wishlist-message,.loading,.loading-text{
+  grid-column:1/-1;
+  text-align:center;
+  padding:70px 20px;
+  color:var(--muted);
+}
+.products-message h2,.wishlist-message h2{
+  color:var(--navy);
+  margin:0 0 10px;
+  font-size:20px;
+}
+.products-message p,.wishlist-message p{margin:0 0 25px;font-size:13px}
+.remove-wishlist{
+  margin-top:14px;
+  border:1px solid #f0d0d0;
+  background:#fff7f7;
+  color:#c62828;
+  border-radius:9px;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  padding:8px 11px;
+}
+.remove-wishlist:hover{background:#fff0f0}
+
+/* Product details */
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-bottom:28px;
+  color:var(--teal-dark);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s ease;
+}
+.back:hover{color:var(--navy);transform:translateX(-2px)}
+.detail{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:42px;
+  align-items:start;
+}
+.detail-image{
+  min-height:450px;
+  background:var(--mint);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--shadow);
+}
+.detail-image img{
+  width:100%;
+  height:100%;
+  min-height:450px;
+  object-fit:cover;
+  display:block;
+}
+.detail-info{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+.detail-info h1{
+  margin:15px 0 8px;
+  font-size:30px;
+  line-height:1.3;
+  font-weight:700;
+  letter-spacing:-.5px;
+  color:var(--navy);
+}
+.price{
+  margin-top:12px;
+  font-size:29px;
+  font-weight:700;
+  color:var(--teal-dark);
+}
+#productCondition{font-size:13px}
+#productDescription{color:var(--muted);font-size:13px;line-height:1.8}
+.seller{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:25px;
+  padding:15px;
+  background:var(--mint);
+  border:1px solid #d4eeee;
+  border-radius:13px;
+}
+.seller .avatar{
+  width:46px;height:46px;flex-shrink:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#fff;font-weight:600;font-size:17px;
+}
+.seller strong{display:block;color:var(--navy);font-size:14px;font-weight:600}
+.seller small{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.location{
+  margin-top:15px;
+  padding:13px 15px;
+  background:#f8fcfc;
+  border:1px solid var(--border);
+  border-radius:11px;
+  color:var(--muted);
+  font-size:12px;
+}
+.location strong{color:var(--navy)}
+#productStatus{
+  display:inline-flex;
+  align-items:center;
+  margin-top:17px!important;
+  padding:6px 11px;
+  border-radius:20px;
+  background:var(--mint);
+  color:var(--teal-dark);
+  font-size:11px!important;
+  font-weight:700!important;
+}
+#buyAction{margin-top:18px}
+#buyNowButton{
+  width:100%;min-height:49px;border:none;border-radius:10px;
+  background:var(--teal);color:#fff;font-family:'Poppins',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:.2s ease;
+}
+#buyNowButton:hover:not(:disabled){
+  background:var(--teal-dark);
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(8,167,167,.18);
+}
+#buyNowButton:disabled{opacity:.6;cursor:not-allowed}
+.product-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+}
+.product-actions>*{width:100%}
+.product-actions .primary-btn{
+  background:#fff;color:var(--navy);border-color:var(--border);
+}
+.product-actions .primary-btn:hover{
+  background:var(--mint);border-color:#b9dfe0;color:var(--teal-dark);
+}
+.wishlist-btn{
+  min-height:46px;border:1px solid var(--border);background:#fff;color:var(--navy);
+  border-radius:10px;padding:12px 16px;font-family:'Poppins',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer;transition:.2s ease;
+}
+.wishlist-btn:hover{background:var(--mint);border-color:#b9dfe0;color:var(--teal-dark)}
+.wishlist-btn.saved{
+  background:var(--mint);color:var(--teal-dark);border-color:#a9dada;
+}
+.wishlist-btn:disabled{opacity:.6;cursor:not-allowed}
+.page-message{text-align:center;padding:90px 20px}
+.page-message h2{margin:0 0 10px;font-size:22px;font-weight:600;color:var(--navy)}
+.page-message p{color:var(--muted);margin-bottom:25px;font-size:13px}
+footer{
+  text-align:center;
+  padding:28px 20px;
+  border-top:1px solid var(--border);
+  background:#fff;
+  color:#7b8d9b;
+  font-size:12px;
+}
+@media(max-width:850px){
+  header{flex-wrap:wrap;justify-content:center}
+  .logo{width:100%;text-align:center}
+  nav{order:2;justify-content:center;flex-wrap:wrap;gap:16px}
+  .buttons{order:3}
+  .detail{grid-template-columns:1fr;gap:25px}
+  .detail-image,.detail-image img{min-height:380px}
+}
+@media(max-width:700px){
+  .page-title{align-items:flex-start;flex-direction:column}
+  .filters{grid-template-columns:1fr}
+  .product-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:600px){
+  header{padding:18px 4%}
+  .page{width:92%;margin-top:28px}
+  nav{gap:12px}
+  nav a{font-size:12px}
+  .buttons{display:none}
+  .detail-info{padding:22px}
+  .detail-info h1{font-size:25px}
+  .price{font-size:25px}
+  .detail-image,.detail-image img{min-height:300px}
+  .detail-image{border-radius:14px}
+  .product-actions{grid-template-columns:1fr}
+}
+</style>
+
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+
+    <header>
+
+        <div class="logo">
+
+            Campus Marketplace
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+
+            <a href="products.html">
+                Browse
+            </a>
+
+
+            <a href="add product.html">
+                Sell
+            </a>
+
+
+            <a href="chat.html">
+                Chat
+            </a>
+
+
+            <a
+                href="wishlist.html"
+                class="active">
+
+                ♡ Wishlist
+
+            </a>
+
+        </nav>
+
+
+        <div class="buttons">
+
+            <a
+                href="login.html"
+                class="login">
+
+                Sign In
+
+            </a>
+
+
+            <a
+                href="signup.html"
+                class="signup">
+
+                Sign Up
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================= -->
+
+    <main class="page">
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <div>
+
+                <p class="muted">
+                    SAVED ITEMS
+                </p>
+
+
+                <h1>
+                    My Wishlist
+                </h1>
+
+
+                <p class="muted">
+                    Products you saved for later.
+                </p>
+
+            </div>
+
+
+            <a
+                href="products.html"
+                class="primary-btn">
+
+                Browse Products
+
+            </a>
+
+        </div>
+
+
+
+        <!-- =====================================
+             WISHLIST GRID
+        ====================================== -->
+
+        <div
+            id="wishlistGrid"
+            class="wishlist-grid">
+
+
+            <div class="loading">
+
+                Loading your wishlist...
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        © 2026 Campus Marketplace |
+        Buy • Sell • Exchange
+
+    </footer>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+
+        /* =========================================
+           SUPABASE CONFIGURATION
+        ========================================= */
+
+        const SUPABASE_URL =
+            "https://asgtvuynrhgjqhibwzgq.supabase.co";
+
+
+        const SUPABASE_ANON_KEY =
+            "sb_publishable_x_awQpIEjy4eEpKR6boBvg_p-69zGuz";
+
+
+        const supabaseClient =
+            window.supabase.createClient(
+
+                SUPABASE_URL,
+
+                SUPABASE_ANON_KEY
+
+            );
+
+
+
+        /* =========================================
+           HTML ELEMENT
+        ========================================= */
+
+        const wishlistGrid =
+            document.getElementById(
+                "wishlistGrid"
+            );
+
+
+
+        /* =========================================
+           ESCAPE HTML
+        ========================================= */
+
+        function escapeHTML(value) {
+
+            return String(
+                value ?? ""
+            )
+
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+
+        /* =========================================
+           GET LOGGED-IN USER
+        ========================================= */
+
+        async function getUser() {
+
+
+            const {
+
+                data: {
+                    user
+                },
+
+                error
+
+            } =
+                await supabaseClient
+                    .auth
+                    .getUser();
+
+
+            if (error) {
+
+                console.error(
+                    "User error:",
+                    error
+                );
+
+                return null;
+
+            }
+
+
+            return user || null;
+
+        }
+
+
+
+        /* =========================================
+           LOAD WISHLIST
+        ========================================= */
+
+        async function loadWishlist() {
+
+
+            wishlistGrid.innerHTML = `
+
+                <div class="loading">
+
+                    Loading your wishlist...
+
+                </div>
+
+            `;
+
+
+
+            /*
+            =========================================
+            CHECK LOGIN
+            =========================================
+            */
+
+            const user =
+                await getUser();
+
+
+            if (!user) {
+
+                wishlistGrid.innerHTML = `
+
+                    <div class="wishlist-message">
+
+                        <h2>
+                            Sign in to view your wishlist
+                        </h2>
+
+                        <p>
+                            Save products you like
+                            and find them here later.
+                        </p>
+
+                        <a
+                            href="login.html"
+                            class="primary-btn">
+
+                            Sign In
+
+                        </a>
+
+                    </div>
+
+                `;
+
+
+                return;
+
+            }
+
+
+
+            /*
+            =========================================
+            GET WISHLIST
+            =========================================
+            */
+
+            const {
+
+                data,
+                error
+
+            } =
+                await supabaseClient
+
+                    .from("wishlist")
+
+                    .select(`
+                        id,
+                        user_id,
+                        product_id,
+                        created_at,
+                        products (
+                            id,
+                            name,
+                            category,
+                            condition,
+                            price,
+                            location,
+                            description,
+                            image_url,
+                            status
+                        )
+                    `)
+
+                    .eq(
+                        "user_id",
+                        user.id
+                    )
+
+                    .order(
+                        "created_at",
+                        {
+                            ascending: false
+                        }
+                    );
+
+
+
+            /*
+            =========================================
+            ERROR
+            =========================================
+            */
+
+            if (error) {
+
+                console.error(
+                    "Wishlist error:",
+                    error
+                );
+
+
+                wishlistGrid.innerHTML = `
+
+                    <div class="wishlist-message">
+
+                        <h2>
+                            Could not load wishlist
+                        </h2>
+
+                        <p>
+                            Please refresh the page
+                            and try again.
+                        </p>
+
+                    </div>
+
+                `;
+
+
+                return;
+
+            }
+
+
+
+            /*
+            =========================================
+            EMPTY WISHLIST
+            =========================================
+            */
+
+            if (
+                !data ||
+                data.length === 0
+            ) {
+
+                wishlistGrid.innerHTML = `
+
+                    <div class="wishlist-message">
+
+                        <h2>
+                            Your wishlist is empty
+                        </h2>
+
+                        <p>
+                            Save products you like
+                            while browsing the marketplace.
+                        </p>
+
+                        <a
+                            href="products.html"
+                            class="primary-btn">
+
+                            Browse Products
+
+                        </a>
+
+                    </div>
+
+                `;
+
+
+                return;
+
+            }
+
+
+
+            /*
+            =========================================
+            CREATE CARDS
+            =========================================
+            */
+
+            wishlistGrid.innerHTML = "";
+
+
+            data.forEach(
+                item => {
+
+
+                    const product =
+                        item.products;
+
+
+                    /*
+                    Product may have been
+                    removed.
+                    */
+
+                    if (!product) {
+
+                        return;
+
+                    }
+
+
+                    /*
+                    Create card
+                    */
+
+                    const card =
+                        document.createElement(
+                            "article"
+                        );
+
+
+                    card.className =
+                        "wishlist-card";
+
+
+
+                    /*
+                    =================================
+                    IMAGE
+                    =================================
+                    */
+
+                    let imageHTML;
+
+
+                    if (
+                        product.image_url
+                    ) {
+
+                        imageHTML = `
+
+                            <img
+                                src="${escapeHTML(
+                                    product.image_url
+                                )}"
+
+                                alt="${escapeHTML(
+                                    product.name
+                                )}"
+
+                                loading="lazy"
+                            >
+
+                        `;
+
+                    }
+
+                    else {
+
+                        imageHTML = `
+
+                            <div
+                                style="
+                                    font-size:50px;
+                                    width:100%;
+                                    height:100%;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                ">
+
+                                📦
+
+                            </div>
+
+                        `;
+
+                    }
+
+
+
+                    /*
+                    =================================
+                    CARD HTML
+                    =================================
+                    */
+
+                    card.innerHTML = `
+
+                        <div
+                            class="wishlist-image">
+
+                            ${imageHTML}
+
+                        </div>
+
+
+                        <div
+                            class="wishlist-body">
+
+
+                            <span class="tag">
+
+                                ${escapeHTML(
+                                    product.category
+                                )}
+
+                            </span>
+
+
+                            <h3>
+
+                                ${escapeHTML(
+                                    product.name
+                                )}
+
+                            </h3>
+
+
+                            <p class="muted">
+
+                                ${escapeHTML(
+                                    product.condition
+                                )}
+
+                                ·
+
+                                ${escapeHTML(
+                                    product.location
+                                )}
+
+                            </p>
+
+
+                            <div
+                                class="wishlist-bottom">
+
+
+                                <strong>
+
+                                    ₹${Number(
+                                        product.price
+                                    ).toLocaleString(
+                                        "en-IN"
+                                    )}
+
+                                </strong>
+
+
+                                <a
+                                    href="product.html?id=${encodeURIComponent(
+                                        product.id
+                                    )}">
+
+                                    View Details
+
+                                </a>
+
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                class="remove-wishlist"
+                                data-wishlist-id="${item.id}">
+
+                                ♥ Remove from Wishlist
+
+                            </button>
+
+
+                        </div>
+
+                    `;
+
+
+                    wishlistGrid.appendChild(
+                        card
+                    );
+
+                }
+            );
+
+        }
+
+
+
+        /* =========================================
+           REMOVE WISHLIST ITEM
+        ========================================= */
+
+        wishlistGrid.addEventListener(
+            "click",
+            async function (event) {
+
+
+                const button =
+                    event.target.closest(
+                        ".remove-wishlist"
+                    );
+
+
+                if (!button) {
+
+                    return;
+
+                }
+
+
+                const wishlistId =
+                    button.dataset.wishlistId;
+
+
+                if (!wishlistId) {
+
+                    return;
+
+                }
+
+
+                button.disabled =
+                    true;
+
+
+                button.textContent =
+                    "Removing...";
+
+
+                try {
+
+
+                    /*
+                    Get current user
+                    */
+
+                    const user =
+                        await getUser();
+
+
+                    if (!user) {
+
+                        window.location.href =
+                            "login.html";
+
+                        return;
+
+                    }
+
+
+
+                    /*
+                    Delete wishlist row
+                    */
+
+                    const {
+
+                        error
+
+                    } =
+                        await supabaseClient
+
+                            .from("wishlist")
+
+                            .delete()
+
+                            .eq(
+                                "id",
+                                wishlistId
+                            )
+
+                            .eq(
+                                "user_id",
+                                user.id
+                            );
+
+
+                    if (error) {
+
+                        console.error(
+                            "Remove error:",
+                            error
+                        );
+
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "♥ Remove from Wishlist";
+
+
+                        alert(
+                            "Could not remove this item."
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    /*
+                    Reload wishlist
+                    */
+
+                    await loadWishlist();
+
+                }
+
+
+                catch (error) {
+
+                    console.error(
+                        error
+                    );
+
+
+                    button.disabled =
+                        false;
+
+
+                    button.textContent =
+                        "♥ Remove from Wishlist";
+
+
+                    alert(
+                        "Something went wrong."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================
+           INITIAL LOAD
+        ========================================= */
+
+        loadWishlist();
+
+
+    </script>
+
+
+</body>
+
+</html>
